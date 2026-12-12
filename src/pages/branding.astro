@@ -1,0 +1,322 @@
+---
+// src/pages/branding.astro
+// Página de branding y recursos de marca (logos, colores, tipografías, mockups y pack descargable).
+import MainLayout from "@layouts/MainLayout.astro";
+import "@/styles/global.css";
+
+const BASE = "/branding";
+
+const grupos = [
+  {
+    id: "logotipo",
+    titulo: "Logotipo",
+    intro: "Isotipo + VHost. Es la versión por defecto para la web, firmas y colaboraciones.",
+    items: [
+      { nombre: "Logotipo blanco", nota: "Para fondos oscuros", archivo: "vhost-logo-blanco", fondo: "dark" },
+      { nombre: "Logotipo negro", nota: "Para fondos claros", archivo: "vhost-logo-negro", fondo: "light" },
+    ],
+  },
+  {
+    id: "hosting-services",
+    titulo: "Hosting Services",
+    intro: "Versión extendida para portadas, banners, Discord y eventos, donde hay espacio.",
+    items: [
+      { nombre: "Hosting Services blanco", nota: "Para fondos oscuros", archivo: "vhost-hosting-services-blanco", fondo: "dark" },
+      { nombre: "Hosting Services naranja", nota: "Isotipo a color, fondos oscuros", archivo: "vhost-hosting-services-naranja", fondo: "dark" },
+    ],
+  },
+  {
+    id: "isotipo",
+    titulo: "Isotipo",
+    intro: "El monograma VH. Para avatares, favicons, insignias y espacios pequeños.",
+    items: [
+      { nombre: "Isotipo naranja", nota: "Versión principal, a color", archivo: "vhost-isotipo-naranja", fondo: "dark" },
+      { nombre: "Isotipo blanco", nota: "Para fondos oscuros o fotos", archivo: "vhost-isotipo-blanco", fondo: "dark" },
+      { nombre: "Isotipo negro", nota: "Para fondos claros o naranja", archivo: "vhost-isotipo-negro", fondo: "orange" },
+    ],
+  },
+];
+
+const colores = [
+  { nombre: "Naranja VHost", hex: "#FC7C04", uso: "Color principal", texto: "text-black" },
+  { nombre: "Negro VHost", hex: "#101010", uso: "Fondo", texto: "text-white" },
+  { nombre: "Grafito", hex: "#1F1F1F", uso: "Tarjetas y superficies", texto: "text-white" },
+  { nombre: "Naranja claro", hex: "#FF9A3C", uso: "Degradados y hover", texto: "text-black" },
+  { nombre: "Naranja quemado", hex: "#C45500", uso: "Sombras y patrón", texto: "text-white" },
+  { nombre: "Blanco roto", hex: "#F3F1EF", uso: "Texto y fondos claros", texto: "text-black" },
+];
+
+const fuentes = [
+  { nombre: "Ubuntu Bold", uso: "Logotipo y cifras", muestra: "99,9 %", clase: "font-vh-ubuntu", url: "https://fonts.google.com/specimen/Ubuntu" },
+  { nombre: "Poppins", uso: "Titulares y botones", muestra: "Tu servidor, activo en minutos", clase: "font-poppins font-bold", url: "https://fonts.google.com/specimen/Poppins" },
+  { nombre: "Inter", uso: "Texto y UI", muestra: "Nodos propios en Logroño y Barcelona.", clase: "font-inter", url: "https://fonts.google.com/specimen/Inter" },
+];
+
+const guia = [
+  { id: "vision-general", titulo: "Visión general", desc: "Una foto rápida de cómo se ve VHost: web, panel, papelería, merch, infraestructura y soporte." },
+  { id: "logotipo", titulo: "Logotipo", desc: "Las tres versiones del logo y cuándo usar cada una. El nombre se escribe siempre VHost." },
+  { id: "versiones-color", titulo: "Versiones de color", desc: "Logo claro sobre fondos oscuros, oscuro sobre claros e isotipo negro sobre naranja." },
+  { id: "espacio-respeto", titulo: "Espacio de respeto", desc: "El aire mínimo alrededor del logo y los tamaños más pequeños a los que se puede usar." },
+  { id: "usos-incorrectos", titulo: "Usos incorrectos", desc: "Lo único que pedimos: no deformar, recolorear, girar ni reescribir el logo." },
+  { id: "tipografias", titulo: "Tipografías", desc: "Ubuntu Bold para el logo y las cifras, Poppins para titulares e Inter para el texto." },
+  { id: "colores", titulo: "Colores", desc: "Casi negro y naranja, con los tonos de apoyo y su uso en cada pieza." },
+  { id: "patron", titulo: "Patrón", desc: "El patrón VH nace de los ángulos del isotipo: intenso para portadas, sutil para fondos." },
+  { id: "papeleria-merch", titulo: "Papelería y merch", desc: "La marca en tarjetas, cartas, sudaderas, camisetas, tazas y pegatinas." },
+  { id: "web-panel", titulo: "Web y panel", desc: "Cómo se ve la marca donde nos encuentran los clientes: la web y el panel de control." },
+  { id: "redes", titulo: "Redes y comunicados", desc: "Banners y plantillas para anuncios, mantenimientos, ofertas y sorteos." },
+];
+---
+
+<MainLayout
+  title="Branding y recursos de marca"
+  description="Logos, colores, tipografías y mockups de VHost. Descarga el pack de marca completo en SVG y PNG para colaboraciones, prensa y partners."
+  showCta={false}
+>
+  <!-- Hero -->
+  <section class="bg-[#0b0b0b] text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 pt-28 pb-20 grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+      <div>
+        <span class="inline-flex items-center gap-2 text-secondary font-poppins font-semibold text-sm tracking-widest uppercase mb-5">
+          <span class="w-2 h-2 rounded-full bg-secondary"></span> Branding y recursos
+        </span>
+        <h1 class="text-4xl md:text-6xl font-extrabold font-poppins leading-tight mb-6">
+          Esta es la marca <span class="text-secondary">VHost.</span>
+        </h1>
+        <p class="text-lg text-gray-300 font-inter leading-relaxed max-w-xl mb-10">
+          Logos, colores, tipografías y mockups para hablar de nosotros en tu stream, tu evento, tu web o tu artículo. Descárgalo todo de una vez o coge solo lo que necesites.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href={`${BASE}/vhost-branding-pack.zip`} download class="btn-primary">
+            <i class="fas fa-download mr-2"></i> Descargar pack completo
+          </a>
+          <a href="#recursos" class="btn-secondary">Ver recursos</a>
+          <a href="#guia" class="inline-flex items-center px-2 py-4 font-semibold text-gray-300 hover:text-secondary transition">
+            Leer la guía de marca <i class="fas fa-arrow-right ml-2 text-sm"></i>
+          </a>
+        </div>
+        <p class="text-sm text-gray-500 font-inter mt-6">ZIP · 5,7 MB · SVG, PNG, favicons, colores, fuentes, patrones y guía</p>
+      </div>
+      <div class="relative">
+        <img src={`${BASE}/hero-branding.webp`} alt="Logotipo VHost Hosting Services" class="w-full rounded-2xl border border-white/10 shadow-2xl" width="1600" height="800" />
+        <div class="grid grid-cols-3 gap-3 mt-3">
+          <img src={`${BASE}/previews/vhost-logo-blanco.webp`} alt="Logotipo blanco" class="rounded-xl border border-white/10" loading="lazy" />
+          <img src={`${BASE}/previews/vhost-logo-negro.webp`} alt="Logotipo negro" class="rounded-xl" loading="lazy" />
+          <img src={`${BASE}/previews/vhost-isotipo-naranja.webp`} alt="Isotipo" class="rounded-xl border border-white/10" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recursos -->
+  <section id="recursos" class="bg-[#101010] text-white py-24 scroll-mt-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-extrabold font-poppins mb-3">Logos y recursos</h2>
+          <p class="text-gray-400 font-inter max-w-2xl">Elige la versión clara u oscura según tu fondo. Todos los archivos en SVG (vectorial) y PNG con fondo transparente.</p>
+        </div>
+        <nav class="flex flex-wrap gap-2" aria-label="Tipos de logo">
+          {grupos.map((g) => (
+            <a href={`#${g.id}`} class="px-4 py-2 rounded-full bg-[#1f1f1f] border border-white/10 text-sm font-poppins hover:border-secondary hover:text-secondary transition">{g.titulo}</a>
+          ))}
+        </nav>
+      </div>
+
+      {grupos.map((g) => (
+        <div id={g.id} class="mb-16 scroll-mt-28">
+          <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 mb-6">
+            <h3 class="text-2xl font-bold font-poppins">{g.titulo}</h3>
+            <p class="text-gray-400 font-inter text-sm">{g.intro}</p>
+          </div>
+          <div class={`grid grid-cols-1 sm:grid-cols-2 ${g.items.length === 3 ? "lg:grid-cols-3" : ""} gap-6`}>
+            {g.items.map((it) => (
+              <article class="bg-[#181818] rounded-xl border border-white/5 overflow-hidden hover:border-secondary/40 transition">
+                <img src={`${BASE}/previews/${it.archivo}.webp`} alt={it.nombre} class="w-full aspect-video object-cover" loading="lazy" width="960" height="540" />
+                <div class="p-5 flex items-center justify-between gap-4">
+                  <div>
+                    <h4 class="font-poppins font-semibold">{it.nombre}</h4>
+                    <p class="text-sm text-gray-400 font-inter">{it.nota}</p>
+                  </div>
+                  <div class="flex gap-2 shrink-0">
+                    <a href={`${BASE}/logos/${it.archivo}.svg`} download class="px-3 py-2 rounded-lg bg-[#1f1f1f] border border-white/10 text-xs font-poppins font-semibold hover:border-secondary hover:text-secondary transition">SVG</a>
+                    <a href={`${BASE}/logos/${it.archivo}.png`} download class="px-3 py-2 rounded-lg bg-[#1f1f1f] border border-white/10 text-xs font-poppins font-semibold hover:border-secondary hover:text-secondary transition">PNG</a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Colores -->
+  <section id="colores" class="bg-[#0b0b0b] text-white py-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-extrabold font-poppins mb-3">Colores</h2>
+      <p class="text-gray-400 font-inter mb-10 max-w-2xl">Casi negro y naranja. Haz clic en un color para copiar su código.</p>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        {colores.map((c) => (
+          <button type="button" data-hex={c.hex} class="color-chip group text-left rounded-xl overflow-hidden border border-white/10 hover:-translate-y-1 transition">
+            <div class={`h-36 p-4 flex items-end ${c.texto}`} style={`background:${c.hex}`}>
+              <span class="copy-label text-xs font-poppins font-semibold opacity-0 group-hover:opacity-100 transition">Copiar</span>
+            </div>
+            <div class="bg-[#181818] p-4">
+              <p class="font-poppins font-semibold text-sm">{c.nombre}</p>
+              <p class="font-inter text-sm text-secondary">{c.hex}</p>
+              <p class="font-inter text-xs text-gray-500 mt-1">{c.uso}</p>
+            </div>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Tipografías -->
+  <section id="tipografias" class="bg-[#101010] text-white py-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-extrabold font-poppins mb-3">Tipografías</h2>
+      <p class="text-gray-400 font-inter mb-10 max-w-2xl">Tres familias gratuitas de Google Fonts, cada una con su papel.</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {fuentes.map((f) => (
+          <div class="bg-[#181818] rounded-xl border border-white/5 p-8 flex flex-col">
+            <p class="text-secondary font-poppins font-semibold">{f.nombre}</p>
+            <p class="text-gray-400 text-sm font-inter mb-6">{f.uso}</p>
+            <p class={`text-7xl mb-6 ${f.clase}`}>Aa</p>
+            <p class={`text-2xl leading-snug mb-8 ${f.clase}`}>{f.muestra}</p>
+            <a href={f.url} target="_blank" rel="noopener" class="mt-auto text-sm text-gray-400 hover:text-secondary font-inter">Ver en Google Fonts <i class="fas fa-arrow-right ml-1 text-xs"></i></a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Guía de marca -->
+  <section id="guia" data-items={JSON.stringify(guia)} class="bg-[#0b0b0b] text-white py-24 scroll-mt-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-10">
+        <div class="max-w-3xl">
+          <p class="text-secondary font-poppins font-semibold text-sm mb-3">Un poco de orientación</p>
+          <h2 class="text-3xl md:text-5xl font-extrabold font-poppins mb-5">Nuestra marca. Tu estilo.</h2>
+          <p class="text-gray-400 font-inter leading-relaxed">
+            No somos de normas estrictas: adapta los recursos a tu stream, tu evento o tu web como mejor te encaje. Solo te pedimos que respetes la forma del logo, que escribas VHost tal cual y que no lo uses en nada que no representaría a la comunidad.
+          </p>
+        </div>
+        <a href={`${BASE}/vhost-guia-de-marca-2026.pdf`} target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#181818] border border-white/10 font-poppins font-semibold text-sm hover:border-secondary hover:text-secondary transition">
+          <i class="far fa-file-pdf"></i> Descargar la guía completa
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)] gap-5 items-start">
+        <nav aria-label="Secciones de la guía" class="bg-[#181818] rounded-2xl border border-white/5 p-3">
+          <p class="px-3 pt-2 pb-3 text-sm text-gray-400 font-inter">Dentro de la guía</p>
+          <ul class="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible pb-1 lg:pb-0">
+            {guia.map((g, i) => (
+              <li class="shrink-0">
+                <button type="button" data-guia={i} aria-current={i === 0 ? "true" : "false"} class={`guia-tab w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left font-inter text-sm transition ${i === 0 ? "bg-secondary/15 text-white" : "text-gray-400 hover:text-white hover:bg-white/5"}`}>
+                  <span class={`guia-num font-poppins text-xs ${i === 0 ? "text-secondary" : "text-gray-500"}`}>{String(i + 1).padStart(2, "0")}</span>
+                  <span class="whitespace-nowrap">{g.titulo}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div class="bg-[#181818] rounded-2xl border border-white/5 overflow-hidden">
+          <div class="bg-black aspect-video flex items-center justify-center">
+            <img id="guia-img" src={`${BASE}/guia/${guia[0].id}.webp`} alt={guia[0].titulo} width="1920" height="1080" class="w-full h-full object-contain" />
+          </div>
+          <div class="px-6 pt-5 pb-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 border-b border-white/5">
+            <div>
+              <h3 id="guia-titulo" class="font-poppins font-bold text-lg">{guia[0].titulo}</h3>
+              <p id="guia-desc" class="text-gray-400 font-inter text-sm mt-1">{guia[0].desc}</p>
+            </div>
+            <a id="guia-grande" href={`${BASE}/guia/${guia[0].id}.webp`} target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#1f1f1f] border border-white/10 text-sm font-poppins font-semibold hover:border-secondary hover:text-secondary transition">
+              <i class="fas fa-expand"></i> Ver en grande
+            </a>
+          </div>
+          <div class="px-6 py-4 flex items-center justify-between gap-4">
+            <p class="text-sm text-gray-400 font-inter whitespace-nowrap">Sección <span id="guia-index">1</span> de {guia.length}</p>
+            <div class="flex gap-2">
+              <button type="button" id="guia-prev" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#1f1f1f] border border-white/10 text-sm font-poppins hover:border-secondary hover:text-secondary transition"><i class="fas fa-arrow-left text-xs"></i> Anterior</button>
+              <button type="button" id="guia-next" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#1f1f1f] border border-white/10 text-sm font-poppins hover:border-secondary hover:text-secondary transition">Siguiente <i class="fas fa-arrow-right text-xs"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section class="bg-[#0b0b0b] text-white py-24">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <h2 class="text-3xl md:text-4xl font-extrabold font-poppins mb-4">¿Necesitas algo más de la marca?</h2>
+      <p class="text-gray-400 font-inter mb-8">Versiones especiales, banners para tu evento o un servidor para tu comunidad: hablamos.</p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/soporte" class="btn-primary">Contactar</a>
+        <a href="/partners" class="btn-secondary">Hazte partner</a>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  @font-face {
+    font-family: "Ubuntu";
+    src: url("/branding/fonts/ubuntu-bold.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+  }
+  .font-vh-ubuntu { font-family: "Ubuntu", "Poppins", sans-serif; font-weight: 700; }
+</style>
+
+<script>
+  // Copiar color al portapapeles
+  document.querySelectorAll<HTMLButtonElement>(".color-chip").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const hex = btn.dataset.hex ?? "";
+      const label = btn.querySelector<HTMLElement>(".copy-label");
+      try {
+        await navigator.clipboard.writeText(hex);
+        if (label) { label.textContent = "¡Copiado!"; label.style.opacity = "1"; }
+      } catch {
+        if (label) label.textContent = hex;
+      }
+      setTimeout(() => { if (label) { label.textContent = "Copiar"; label.style.opacity = ""; } }, 1500);
+    });
+  });
+
+  // Visor de la guía de marca
+  const guiaData: { id: string; titulo: string; desc: string }[] = JSON.parse(document.getElementById("guia")?.dataset.items ?? "[]");
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>(".guia-tab"));
+  const gImg = document.getElementById("guia-img") as HTMLImageElement | null;
+  const gTit = document.getElementById("guia-titulo");
+  const gDesc = document.getElementById("guia-desc");
+  const gIdx = document.getElementById("guia-index");
+  const gBig = document.getElementById("guia-grande") as HTMLAnchorElement | null;
+  let actual = 0;
+  const mostrar = (i: number) => {
+    actual = (i + guiaData.length) % guiaData.length;
+    const g = guiaData[actual];
+    const src = `/branding/guia/${g.id}.webp`;
+    if (gImg) { gImg.src = src; gImg.alt = g.titulo; }
+    if (gBig) gBig.href = src;
+    if (gTit) gTit.textContent = g.titulo;
+    if (gDesc) gDesc.textContent = g.desc;
+    if (gIdx) gIdx.textContent = String(actual + 1);
+    tabs.forEach((t, j) => {
+      const on = j === actual;
+      t.setAttribute("aria-current", on ? "true" : "false");
+      t.classList.toggle("bg-secondary/15", on);
+      t.classList.toggle("text-white", on);
+      t.classList.toggle("text-gray-400", !on);
+      t.querySelector(".guia-num")?.classList.toggle("text-secondary", on);
+      t.querySelector(".guia-num")?.classList.toggle("text-gray-500", !on);
+    });
+  };
+  tabs.forEach((t, i) => t.addEventListener("click", () => mostrar(i)));
+  document.getElementById("guia-prev")?.addEventListener("click", () => mostrar(actual - 1));
+  document.getElementById("guia-next")?.addEventListener("click", () => mostrar(actual + 1));
+  // Precarga para que el cambio sea instantáneo
+  guiaData.forEach((g) => { const im = new Image(); im.src = `/branding/guia/${g.id}.webp`; });
+</script>
