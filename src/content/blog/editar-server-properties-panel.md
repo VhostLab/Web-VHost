@@ -55,7 +55,7 @@ de Minecraft, que viene bien para las que no son obvias.
 
 | Propiedad | Qué hace |
 | --- | --- |
-| `Motd` | El texto bajo el nombre del servidor en la lista del juego |
+| `Motd` | El texto bajo el nombre del servidor en la lista del juego ([créalo con colores aquí](/utilidades/generador-motd/)) |
 | `Max Players` | Cuánta gente puede entrar a la vez |
 | `Difficulty` | Peaceful, Easy, Normal o Hard |
 | `Gamemode` | Survival, Creative, Adventure o Spectator |
