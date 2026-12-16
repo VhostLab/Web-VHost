@@ -8,7 +8,12 @@ export const SITE = {
   url: "https://vhost.tech",
   email: "vhostts3@gmail.com",
   logo: "https://vhost.tech/favicon/web-app-manifest-512x512.png",
-  sameAs: ["https://discord.gg/Ykr85wevrj", "https://x.com/VhostTech"],
+  trustpilot: "https://es.trustpilot.com/review/vhost.tech",
+  sameAs: [
+    "https://discord.gg/Ykr85wevrj",
+    "https://x.com/VhostTech",
+    "https://es.trustpilot.com/review/vhost.tech",
+  ],
 } as const;
 
 /** URL absoluta con trailing slash, coherente con canonical y sitemap */

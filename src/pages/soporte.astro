@@ -4,7 +4,10 @@ import "@/styles/global.css";
 import HeroContacto from "@components/sections/pages/HeroContacto.astro";
 import SupportOptions from "@components/ui/SupportOptions.astro";
 import FAQSection from "@components/sections/pages/FAQSection.astro";
+import TrustpilotCTA from "@components/ui/TrustpilotCTA.astro";
 import { faqSchema, breadcrumbSchema } from "@data/seo";
+import { THEMES, getTheme } from "@data/promos";
+const npc = THEMES[getTheme()].mascot; // NPC de la temporada (o el de siempre)
 const faqs = [
   {
     question: "¿Qué métodos de pago aceptan?",
@@ -68,6 +71,13 @@ const faqs = [
 
   <SupportOptions backgroundClass="bg-primary text-white" />
 
+  <TrustpilotCTA
+    variant="compact"
+    title="¿Te hemos ayudado?"
+    text="Si nuestro soporte te ha resuelto el problema, déjanos una valoración en Trustpilot."
+    backgroundClass="bg-primary"
+  />
+
   <section class="bg-[#0b0b0b] text-white py-24 px-6">
     <div
       class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-12"
@@ -87,7 +97,7 @@ const faqs = [
       <!-- Imagen a la derecha -->
       <div class="flex justify-center md:justify-end">
         <img
-          src="/images/VhostNPC.webp"
+          src={npc}
           alt="Equipo de soporte"
           class="w-72 md:w-[22rem] object-contain pointer-events-none"
         />

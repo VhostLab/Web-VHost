@@ -1,81 +1,152 @@
 ---
-// CTA final de conversión — banda full-width con gradiente, reutilizable
-interface Props {
-  eyebrow?: string;
-  title?: string;
-  titleHighlight?: string;
-  description?: string;
-  href?: string;
-  ctaSmall?: string;
-  ctaLabel?: string;
-}
+// CTA final de conversión: banner con temas de temporada (ver src/data/promos.ts).
+// El tema sale de la fecha del build; el cupón opcional se oculta solo al caducar.
+import { THEMES, COUPON, SHAPES, SHAPE_PALETTE, getTheme, edgeBg } from "@data/promos";
+import PixelArt from "@components/seasonal/PixelArt.astro";
 
-const {
-  eyebrow = "Crea tu servidor",
-  title = "¿Listo para",
-  titleHighlight = "comenzar?",
-  description = "Elige tu juego, confirma el pago y recibe los datos de acceso al panel en minutos. Desde 0,75 €/mes, sin permanencia y con soporte 24/7.",
-  href = "https://billing.vhost.tech",
-  ctaSmall = "Tu servidor",
-  ctaLabel = "Activo en minutos",
-} = Astro.props;
+interface Props {
+  href?: string;
+}
+const { href = "https://billing.vhost.tech" } = Astro.props;
+
+const t = THEMES[getTheme()];
+// Con borde decorativo el botón va oscuro para que el borde se vea.
+const lightInk = t.ink.toLowerCase() === "#ffffff" && !t.btnStripes;
+const btnBg = lightInk ? "#ffffff" : "#101010";
+const btnInk = lightInk ? "#101010" : "#ffffff";
+const btnStyle = t.btnStripes
+  ? `color:${btnInk};border:4px solid transparent;background:linear-gradient(${btnBg},${btnBg}) padding-box,${edgeBg(t, "cta")} border-box`
+  : `color:${btnInk};background:${btnBg}`;
+
+const grid = SHAPES[t.deco];
+
+// Posiciones fijas (en %) para que el build sea estable; tamaño en px.
+const DECO = [
+  [46, 12, 10], [52, 70, 8], [58, 30, 14], [61, 88, 9], [66, 52, 8], [70, 14, 11],
+  [74, 78, 13], [92, 22, 9], [95, 62, 12], [88, 90, 8], [40, 86, 7], [35, 8, 8],
+  [3, 92, 9], [97, 8, 7],
+] as const;
+
+// Sello dentado de 16 puntas.
+const burst = Array.from({ length: 32 }, (_, i) => {
+  const a = (Math.PI * 2 * i) / 32;
+  const r = i % 2 ? 42 : 50;
+  return `${(50 + r * Math.cos(a)).toFixed(1)}% ${(50 + r * Math.sin(a)).toFixed(1)}%`;
+}).join(",");
+
+const untilLabel = COUPON
+  ? new Date(COUPON.until + "T00:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long" })
+  : "";
 ---
 
-<section class="cta-band w-full relative overflow-hidden border-y border-white/5">
+<section class="w-full bg-primary px-4 sm:px-6 pt-16 md:pt-24 pb-12 md:pb-16">
   <div
-    class="container mx-auto px-4 sm:px-6 py-8 md:py-10 flex flex-col lg:flex-row items-start lg:items-center gap-6 lg:gap-10"
+    class="promo container mx-auto relative rounded-2xl"
+    data-reveal="zoom"
+    style={`--bg:${t.bg};--ink:${t.ink};--rays:${t.rays}`}
   >
-    <div class="flex-1 min-w-0">
-      <p
-        class="text-secondary uppercase tracking-[0.2em] text-xs md:text-sm font-poppins font-semibold mb-2"
-      >
-        {eyebrow}
-      </p>
-      <h2
-        class="text-3xl md:text-4xl font-poppins font-extrabold uppercase text-white leading-tight"
-      >
-        {title} <span class="text-secondary">{titleHighlight}</span>
-      </h2>
-      <p class="text-gray-300 text-sm md:text-base leading-relaxed mt-2 max-w-2xl">
-        {description}
-      </p>
+    <!-- Fondo: rayos + decoración -->
+    <div class="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none" aria-hidden="true">
+      <div class="promo-rays absolute inset-0"></div>
+      {DECO.map(([x, y, s], i) => (
+        <PixelArt
+          grid={grid}
+          palette={SHAPE_PALETTE}
+          class="absolute opacity-70"
+          style={`left:${x}%;top:${y}%;width:${t.deco === "square" ? s : s * 2.2}px;color:${t.decoColors[i % t.decoColors.length]}`}
+        />
+      ))}
     </div>
 
-    <a
-      href={href}
-      class="cta-button group inline-flex items-center gap-4 flex-shrink-0 rounded-2xl bg-secondary px-6 py-3.5 transition-transform duration-150 ease-out hover:scale-[1.03] active:scale-[0.98]"
-    >
-      <span
-        class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center flex-shrink-0"
+    {t.snow && <div class="season-snow absolute left-0 right-0 -top-2.5 h-6 pointer-events-none" aria-hidden="true"></div>}
+
+    <!-- Contenido -->
+    <div class="relative z-10 px-6 sm:px-10 lg:px-14 py-10 md:py-14 md:max-w-[62%]" style="color:var(--ink)">
+      <h2 class="font-poppins font-extrabold uppercase leading-[1.05] text-4xl sm:text-5xl lg:text-6xl tracking-tight">
+        {t.title}{" "}
+        <span
+          class="inline-block -rotate-2 rounded-lg px-3 sm:px-4 py-0.5 my-1 shadow-[5px_5px_0_rgba(0,0,0,.35)]"
+          style={`background:${t.pillBg};color:${t.pillInk}`}
+        >{t.highlight}</span>?
+      </h2>
+
+      <p class="mt-5 text-base md:text-lg leading-relaxed max-w-xl opacity-90">
+        {t.text}
+        {COUPON && (
+          <span data-coupon-until={COUPON.until}>
+            {" "}Usa el cupón <strong>{COUPON.code}</strong> antes del {untilLabel}.
+          </span>
+        )}
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5">
+        <a
+          href={href}
+          class="cta-button group inline-flex items-center gap-4 rounded-xl px-6 py-3 transition-transform duration-150 ease-out hover:scale-[1.03] active:scale-[0.98]"
+          style={btnStyle}
+        >
+          <span class="text-left leading-tight">
+            <span class="block uppercase tracking-wider text-[11px] font-poppins font-semibold opacity-70">Tu servidor</span>
+            <span class="block uppercase font-poppins font-extrabold text-base md:text-lg">Activo en minutos</span>
+          </span>
+          <i class="fas fa-angle-double-right text-lg transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true"></i>
+        </a>
+
+        <a href="/juegos" class="font-poppins font-semibold border-b-2 pb-0.5 hover:opacity-75 transition-opacity" style="border-color:currentColor">
+          Ver todos los juegos <i class="fas fa-arrow-right text-sm ml-1" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Mascota: sobresale por arriba de la tarjeta -->
+    <img
+      src={t.mascot}
+      alt=""
+      loading="lazy"
+      class="hidden md:block absolute right-0 lg:right-6 bottom-0 w-auto max-w-none pointer-events-none select-none z-10"
+      style={`height:${t.mascotHeight ?? "132%"}`}
+    />
+
+    {COUPON && (
+      <div
+        data-coupon-until={COUPON.until}
+        class="hidden md:flex absolute z-20 right-[30%] lg:right-[27%] bottom-6 w-32 h-32 -rotate-12 flex-col items-center justify-center text-center font-poppins leading-none"
+        style={`clip-path:polygon(${burst});background:${t.pillBg};color:${t.pillInk}`}
       >
-        <i class="fas fa-bolt text-white"></i>
-      </span>
-      <span class="text-left leading-tight">
-        <span class="block text-white/75 uppercase tracking-wider text-[11px] font-poppins font-semibold">
-          {ctaSmall}
-        </span>
-        <span class="block text-white uppercase font-poppins font-extrabold text-base md:text-lg">
-          {ctaLabel}
-        </span>
-      </span>
-      <i
-        class="fas fa-angle-double-right text-white text-lg transition-transform duration-150 group-hover:translate-x-1"
-      ></i>
-    </a>
+        <span class="text-3xl font-extrabold">{COUPON.discount}</span>
+        <span class="text-sm font-bold uppercase mt-1">Dto.</span>
+        <span class="text-[10px] uppercase tracking-wider mt-1 opacity-80">{COUPON.note}</span>
+      </div>
+    )}
   </div>
 </section>
 
-<style>
-  .cta-band {
-    background:
-      radial-gradient(
-        ellipse 50% 130% at 85% 50%,
-        rgba(252, 124, 4, 0.08),
-        transparent 70%
-      ),
-      #0b0b0b;
-  }
 
+<style>
+  .promo {
+    background: var(--bg);
+  }
+  /* El ángulo se anima con @property para que los rayos giren detrás del muñeco. */
+  @property --ray-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+  }
+  .promo-rays {
+    background: repeating-conic-gradient(from var(--ray-angle) at 82% 70%, var(--rays) 0deg 6deg, transparent 6deg 16deg);
+    mask-image: radial-gradient(circle at 82% 70%, #000 0%, transparent 75%);
+    animation: promo-rays-spin 40s linear infinite;
+  }
+  @keyframes promo-rays-spin {
+    to {
+      --ray-angle: 360deg;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .promo-rays {
+      animation: none;
+    }
+  }
   .cta-button:focus-visible {
     outline: 2px solid #fc7c04;
     outline-offset: 3px;

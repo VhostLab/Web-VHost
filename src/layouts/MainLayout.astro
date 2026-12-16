@@ -8,6 +8,8 @@ import ScrollToTop from "@components/layout/ScrollToTop.astro";
 import DiscordStatus from "@components/layout/DiscordStatus.astro";
 import SEO from "@components/seo/SEO.astro";
 import CTAFinal from "@components/sections/home/CTAFinal.astro";
+import Particles from "@components/seasonal/Particles.astro";
+import { THEMES, getTheme, edgeBg } from "@data/promos";
 
 export interface Props {
   title?: string;
@@ -31,10 +33,25 @@ const {
 } = Astro.props as Props;
 
 const fullTitle = /vhost/i.test(title) ? title : `${title} | Vhost`;
+
+// Tema de temporada (src/data/promos.ts): ganchos para el CSS en <html>.
+const season = getTheme();
+const st = THEMES[season];
+const seasonEdge = edgeBg(st, "btn");
+const seasonStyle = seasonEdge ? `--season-edge:${seasonEdge}` : undefined;
+// Favicon con el adorno del evento (generado por scripts/favicons-temporada.mjs).
+const fav = st.accessory || st.logos ? `/favicon/temporada/${season}` : null;
 ---
 
 <!DOCTYPE html>
-<html lang="es-ES" class="bg-[#101010] text-white">
+<html
+  lang="es-ES"
+  class="bg-[#101010] text-white"
+  data-season={season === "default" ? undefined : season}
+  data-snow={st.snow ? "" : undefined}
+  data-stripes={st.btnStripes ? "" : undefined}
+  style={seasonStyle}
+>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -45,30 +62,21 @@ const fullTitle = /vhost/i.test(title) ? title : `${title} | Vhost`;
       data-website-id="56caea2b-d816-4af3-ad8f-5bd0379e7282"
     ></script>
     <!-- Favicon y PWA Manifest -->
-    <link rel="shortcut icon" href="/favicon/favicon.ico" />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="96x96"
-      href="/favicon/favicon-96x96.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="192x192"
-      href="/favicon/web-app-manifest-192x192.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="512x512"
-      href="/favicon/web-app-manifest-512x512.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="/favicon/apple-touch-icon.png"
-    />
+    {fav ? (
+      <>
+        <link rel="icon" type="image/png" sizes="96x96" href={`${fav}-96.png`} />
+        <link rel="icon" type="image/png" sizes="192x192" href={`${fav}-192.png`} />
+        <link rel="apple-touch-icon" sizes="180x180" href={`${fav}-180.png`} />
+      </>
+    ) : (
+      <>
+        <link rel="shortcut icon" href="/favicon/favicon.ico" />
+        <link rel="icon" type="image/png" sizes="96x96" href="/favicon/favicon-96x96.png" />
+        <link rel="icon" type="image/png" sizes="192x192" href="/favicon/web-app-manifest-192x192.png" />
+        <link rel="icon" type="image/png" sizes="512x512" href="/favicon/web-app-manifest-512x512.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+      </>
+    )}
     <link rel="manifest" href="/favicon/site.webmanifest" />
     {/* Font Awesome con SRI: si el CDN sirviera otros bytes, el navegador
         descarta la hoja en vez de aplicarla. La URL lleva versión fija, así que
@@ -120,6 +128,8 @@ const fullTitle = /vhost/i.test(title) ? title : `${title} | Vhost`;
 
     <Footer class="mt-auto" />
 
+    {st.particles && <Particles particles={st.particles} />}
+
     <!-- ScrollToTop y DiscordStatus solo en escritorio -->
     <div class="hidden md:block">
       <ScrollToTop />
@@ -130,6 +140,13 @@ const fullTitle = /vhost/i.test(title) ? title : `${title} | Vhost`;
     <script is:inline>
       document.documentElement.classList.remove("bg-[#101010]");
       document.documentElement.classList.add("bg-primary");
+    </script>
+
+    <!-- Cupón de temporada: se quita en cuanto caduca, aunque no se redespliegue. -->
+    <script is:inline>
+      document.querySelectorAll("[data-coupon-until]").forEach((el) => {
+        if (Date.now() > new Date(el.dataset.couponUntil + "T23:59:59").getTime()) el.remove();
+      });
     </script>
 
     <!-- Slide-up observer -->

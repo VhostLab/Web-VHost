@@ -8,6 +8,7 @@ import FAQSection from "@components/sections/pages/FAQSection.astro";
 import HeroSlider from "@components/sections/home/HeroSlider.astro";
 import PriceComparisonSection from "@components/sections/products/PriceComparisonSection.astro";
 import PanelCarrusel from "@components/interactive/PanelCarrusel.astro";
+import TrustpilotCTA from "@components/ui/TrustpilotCTA.astro";
 import { organizationSchema, webSiteSchema, faqSchema } from "@data/seo";
 
 const stats = [
@@ -96,6 +97,9 @@ const faqs = [
 
   <!-- Stats Section -->
   <StatsSection stats={stats} />
+
+  <!-- Trustpilot -->
+  <TrustpilotCTA backgroundClass="bg-primary" />
 
   <!-- Interactive Cards Section -->
   <PanelCarrusel />

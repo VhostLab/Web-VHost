@@ -195,28 +195,21 @@ const faqs = [
             </div>
 
             <!-- Secciones -->
-            <div
-                id="budget-section"
-                class="transition-opacity duration-200 ease-in-out opacity-100"
-            >
+            <div id="tier-wrap">
+            <div id="budget-section">
                 <HytaleBudgetlCards />
                 <DedicatedSection />
             </div>
 
-            <div
-                id="normal-section"
-                class="transition-opacity duration-200 ease-in-out opacity-0 hidden"
-            >
+            <div id="normal-section" class="hidden">
                 <HytaleNormalCards />
                 <DedicatedSection />
             </div>
 
-            <div
-                id="premium-section"
-                class="transition-opacity duration-200 ease-in-out opacity-0 hidden"
-            >
+            <div id="premium-section" class="hidden">
                 <HytalePremiumCards />
                 <DedicatedSection />
+            </div>
             </div>
         </div>
     </section>
@@ -303,76 +296,44 @@ const faqs = [
         inviteLink="https://discord.vhost.tech"
         backgroundClass="101010"
     />
-    <script is:inline>
-        const btnBudget = document.getElementById("btn-budget");
-        const btnNormal = document.getElementById("btn-normal");
-        const btnPremium = document.getElementById("btn-premium");
-        const toggleIndicator = document.getElementById("toggle-indicator");
+    <script>
+        import { cambiarBloque } from "../../scripts/transiciones";
 
-        const budgetSection = document.getElementById("budget-section");
-        const normalSection = document.getElementById("normal-section");
-        const premiumSection = document.getElementById("premium-section");
+        const btnBudget = document.getElementById("btn-budget")!;
+        const btnNormal = document.getElementById("btn-normal")!;
+        const btnPremium = document.getElementById("btn-premium")!;
+        const toggleIndicator = document.getElementById("toggle-indicator")!;
+        const wrap = document.getElementById("tier-wrap")!;
+        const scrollLink = document.getElementById("scroll-to-gamas")!;
 
-        const scrollLink = document.getElementById("scroll-to-gamas");
-        const DURATION = 200;
-
-        const plans = ["budget", "normal", "premium"];
+        type Plan = "budget" | "normal" | "premium";
+        const plans: Plan[] = ["budget", "normal", "premium"];
         const sections = {
-            budget: budgetSection,
-            normal: normalSection,
-            premium: premiumSection,
+            budget: document.getElementById("budget-section")!,
+            normal: document.getElementById("normal-section")!,
+            premium: document.getElementById("premium-section")!,
         };
-        const buttons = {
-            budget: btnBudget,
-            normal: btnNormal,
-            premium: btnPremium,
-        };
+        const buttons = { budget: btnBudget, normal: btnNormal, premium: btnPremium };
+        let actual: Plan = "budget";
 
-        function fadeTo(showEl, ...hideEls) {
-            hideEls.forEach((el) => {
-                el.classList.remove("opacity-100");
-                el.classList.add("opacity-0");
-                setTimeout(() => {
-                    el.classList.add("hidden");
-                }, DURATION);
-            });
-
-            showEl.classList.remove("hidden");
-            // Forzar dos frames para transición suave
-            requestAnimationFrame(() => {
-                requestAnimationFrame(() => {
-                    showEl.classList.remove("opacity-0");
-                    showEl.classList.add("opacity-100");
-                });
-            });
-        }
-
-        function setActive(plan) {
+        function pintarSelector(plan: Plan) {
             // Mover indicador: 0%, 33.333%, 66.666%
-            const index = plans.indexOf(plan);
-            const leftPercent = index * (100 / 3);
-            toggleIndicator.style.left = leftPercent + "%";
-
-            // Actualizar secciones
-            const toShow = sections[plan];
-            const toHide = plans
-                .filter((p) => p !== plan)
-                .map((p) => sections[p]);
-            fadeTo(toShow, ...toHide);
-
-            // Actualizar colores y aria-selected
+            toggleIndicator.style.left = plans.indexOf(plan) * (100 / 3) + "%";
             plans.forEach((p) => {
                 const btn = buttons[p];
                 const selected = p === plan;
                 btn.setAttribute("aria-selected", selected ? "true" : "false");
-                if (selected) {
-                    btn.classList.add("text-black");
-                    btn.classList.remove("text-white");
-                } else {
-                    btn.classList.remove("text-black");
-                    btn.classList.add("text-white");
-                }
+                btn.classList.toggle("text-black", selected);
+                btn.classList.toggle("text-white", !selected);
             });
+        }
+
+        function setActive(plan: Plan) {
+            if (plan === actual) return;
+            actual = plan;
+            pintarSelector(plan);
+            // Las cards de Hytale son los hijos de la fila flex-wrap de cada gama
+            cambiarBloque(wrap, Object.values(sections), sections[plan], ".flex-wrap > *");
         }
 
         // Eventos de click
@@ -397,7 +358,7 @@ const faqs = [
         });
 
         // Estado inicial
-        setActive("budget");
+        pintarSelector("budget");
 
         // Scroll suave a "gamas"
         scrollLink.addEventListener("click", (e) => {

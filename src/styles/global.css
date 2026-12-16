@@ -175,57 +175,10 @@ html {
   scroll-behavior: smooth;
 }
 
-/* ========== MEJORA #11: Scroll Reveal Animations ========== */
-.reveal {
+/* ========== Animaciones de entrada (public/scripts/scroll-reveal.js) ========== */
+.rv-pending {
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
 }
-
-.reveal.active {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal-left {
-  opacity: 0;
-  transform: translateX(-50px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-
-.reveal-left.active {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.reveal-right {
-  opacity: 0;
-  transform: translateX(50px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-
-.reveal-right.active {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.reveal-scale {
-  opacity: 0;
-  transform: scale(0.9);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-
-.reveal-scale.active {
-  opacity: 1;
-  transform: scale(1);
-}
-
-/* Delays para animaciones stagger */
-.delay-100 { transition-delay: 100ms; }
-.delay-200 { transition-delay: 200ms; }
-.delay-300 { transition-delay: 300ms; }
-.delay-400 { transition-delay: 400ms; }
-.delay-500 { transition-delay: 500ms; }
 
 /* ========== MEJORA #10: Loading States ========== */
 .skeleton {
@@ -278,3 +231,73 @@ html {
   50% { opacity: 0.7; }
 }
 
+
+/* ==========================================================================
+   Temporadas (src/data/promos.ts). MainLayout pone en <html>:
+   data-season="navidad"…, data-snow si el tema tiene nieve y data-stripes
+   (+ --season-edge, el fondo del borde: rayas o degradado) si lleva borde decorativo.
+   ========================================================================== */
+
+/* Nieve pixelada: montoncitos arriba, franja y goterones debajo. */
+/* Dos ritmos distintos de montoncitos y goterones para que no parezca una cremallera. */
+.season-snow {
+  background:
+    repeating-linear-gradient(90deg, #fff 0 34px, transparent 34px 52px, #fff 52px 70px, transparent 70px 118px) 0 0 / 100% 5px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 12px, #fff 12px 46px, transparent 46px 83px) 0 2px / 100% 4px no-repeat,
+    linear-gradient(#fff, #fff) 0 6px / 100% 8px no-repeat,
+    linear-gradient(#dfe9f5, #dfe9f5) 0 14px / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 41px, #fff 41px 49px, transparent 49px 137px) 0 16px / 100% 7px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 96px, #fff 96px 102px, transparent 102px 173px) 0 16px / 100% 4px no-repeat;
+  border-radius: 10px 10px 0 0;
+}
+
+/* Nieve sobre las tarjetas de características (home) y de planes (tienda).
+   El borde superior se vuelve una capa blanca gruesa (al ser más ancho que los
+   laterales, se afina sola en las esquinas redondeadas) y ::after añade unos
+   pocos montoncitos encima y goterones debajo, lejos de las esquinas. */
+html[data-snow] .feature-card,
+html[data-snow] .plan-card {
+  border-top: 5px solid #fff;
+}
+html[data-snow] .feature-card::after,
+html[data-snow] .plan-card::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: -10px; /* 5px de montoncitos sobre el borde de 5px */
+  height: 16px;
+  z-index: 5;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 15px 5px at 50% 100%, #fff 96%, transparent) 6px 0 / 67px 5px repeat-x,
+    radial-gradient(ellipse 9px 4px at 50% 100%, #fff 96%, transparent) 41px 1px / 103px 4px repeat-x,
+    radial-gradient(ellipse 3.5px 5px at 50% 0, #fff 96%, transparent) 22px 10px / 59px 6px repeat-x,
+    radial-gradient(circle at 50% 0, #fff 2.5px, transparent 3px) 49px 10px / 97px 4px repeat-x;
+}
+
+/* Botones transparentes con borde (.btn-secondary): borde de rayas y, al pasar
+   el ratón, un velo claro en vez de rellenarse de naranja (rayas + naranja chocan).
+   Los botones naranjas (.btn-primary) se quedan como siempre. */
+html[data-stripes] .btn-secondary {
+  border-color: transparent;
+  background-clip: padding-box; /* el fondo no asoma por fuera de las rayas */
+  box-shadow: none;
+}
+html[data-stripes] .btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  box-shadow: none;
+}
+html[data-stripes] .btn-secondary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 3px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--season-edge);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}

@@ -299,9 +299,9 @@ export const productTiers: Record<string, ProductTier> = {
         icon: "fas fa-shield-alt mr-3.5",
         text: "Protección <strong>Anti-DDoS</strong>",
       },
-      { icon: "fas fa-microchip mr-3.5", text: "<strong>Intel i7-9700K</strong>" },
+      { icon: "fas fa-microchip mr-3.5", text: "<strong style='white-space:nowrap'>Intel i9-12900H</strong> / <strong style='white-space:nowrap'>i7-9700KF</strong>" },
     ],
-    processor: "Intel i7-9700K",
+    processor: "Intel i9-12900H / i7-9700KF",
   },
   premium: {
     name: "Premium",

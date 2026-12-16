@@ -1,125 +1,107 @@
 ---
 import MainLayout from "@layouts/MainLayout.astro";
 import "@/styles/global.css";
-import SupportOptions from "@components/ui/SupportOptions.astro";
-import GameCard from "@components/ui/GameCard.astro";
-import { breadcrumbSchema } from "@data/seo";
+import GamesMarquee from "@components/sections/products/GamesMarquee.astro";
+import ComoFuncionaPedido from "@components/sections/products/ComoFuncionaPedido.astro";
+import GameCard, { type Plataforma } from "@components/ui/GameCard.astro";
+import { breadcrumbSchema, SITE } from "@data/seo";
 
-// Definicion de los juegos soportados por Pterodactyl usando portadas de Steam / genericas
-const games = [
-    {
-        name: "Minecraft Java",
-        image: "https://images.igdb.com/igdb/image/upload/t_cover_big/co49x5.jpg",
-        price: "0.75€",
-        link: "/tienda/minecraft",
-        available: true,
-    },
-    {
-        name: "Minecraft Bedrock",
-        image: "https://image.winudf.com/v2/image1/Y29tLmJlZHJvY2tfbWNwZS5taW5lY2ZhdHBlLm1vZHMubWFzdGVyLmFkZG9uX2ljb25fMTY3ODQyMTk1OV8wNDY/icon.png?w=184&fakeurl=1",
-        price: "0.75€",
-        link: "/tienda/minecraft",
-        available: true,
-    },
-    {
-        name: "Hytale",
-        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXzuddu5h3TtVsSqiY1oYhcFKco0fqFuOUhA&s",
-        price: "0,75€",
-        link: "/tienda/hytale",
-        available: true,
-    },
-    {
-        name: "Rust",
-        image: "https://cdn.cloudflare.steamstatic.com/steam/apps/252490/library_600x900_2x.jpg",
-        link: "https://discord.vhost.tech",
-        available: false,
-    },
-    {
-        name: "ARK: Survival Evolved",
-        image: "https://store-images.s-microsoft.com/image/apps.34402.14545480955348978.6df932ed-6670-40c9-9a84-fc164557d4ec.635b23a8-4ec7-44bd-b0ba-bc07c9b9ebb6?q=90&w=480&h=270",
-        link: "https://discord.vhost.tech",
-        available: false,
-    },
-    {
-        name: "CS2 (Counter-Strike 2)",
-        image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/library_600x900_2x.jpg",
-        link: "https://discord.vhost.tech",
-        available: false,
-    },
-    {
-        name: "FiveM (GTA V)",
-        image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/271590/library_600x900_2x.jpg",
-        link: "https://discord.vhost.tech",
-        available: false,
-    },
-    {
-        name: "Palworld",
-        image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1623730/library_600x900_2x.jpg",
-        link: "https://discord.vhost.tech",
-        available: false,
-    },
-    {
-        name: "Terraria",
-        image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/105600/library_600x900_2x.jpg",
-        link: "https://discord.vhost.tech",
-        available: false,
-    },
-    {
-        name: "Valheim",
-        image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/892970/library_600x900_2x.jpg",
-        link: "https://discord.vhost.tech",
-        available: false,
-    },
-    {
-        name: "7 Days to Die",
-        image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/251570/library_600x900_2x.jpg",
-        link: "https://discord.vhost.tech",
-        available: false,
-    },
-    {
-        name: "Project Zomboid",
-        image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/108600/library_600x900_2x.jpg",
-        link: "https://discord.vhost.tech",
-        available: false,
-    },
-    {
-        name: "Garry's Mod",
-        image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4000/library_600x900_2x.jpg",
-        link: "https://discord.vhost.tech",
-        available: false,
-    },
-    {
-        name: "DayZ",
-        image: "https://cdn.cloudflare.steamstatic.com/steam/apps/221100/library_600x900_2x.jpg",
-        link: "https://discord.vhost.tech",
-        available: false,
-    },
-    {
-        name: "Left 4 Dead 2",
-        image: "https://cdn.cloudflare.steamstatic.com/steam/apps/550/library_600x900_2x.jpg",
-        link: "https://discord.vhost.tech",
-        available: false,
-    },
-    {
-        name: "Team Fortress 2",
-        image: "https://cdn.cloudflare.steamstatic.com/steam/apps/440/library_600x900_2x.jpg",
-        link: "https://discord.vhost.tech",
-        available: false,
-    },
-    {
-        name: "TeamSpeak 3",
-        image: "https://www.hd-tecnologia.com/imagenes/articulos/2026/02/TeamSpeak-registra-un-fuerte-crecimiento-luego-del-anuncio-de-verificacion-de-edad-de-Discord-2.jpg",
-        price: "0.99€",
-        link: "/tienda/teamspeak3",
-        available: true,
-    },
-    {
-        name: "Discord Bots",
-        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTn3JMWMDQMetIzp_spOy6B4zhwSueyTqpSBw&s",
-        link: "https://discord.vhost.tech",
-        available: false,
-    },
+// 600x900 basta para cards de ~220 px (incluso en pantallas 2x) y pesa ~3 veces menos que la _2x
+const STEAM = (id: number, size = "library_600x900") =>
+    `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${id}/${size}.jpg`;
+const DISCORD = "https://discord.vhost.tech";
+
+type Juego = {
+    name: string;
+    category: keyof typeof CATEGORIAS;
+    link: string;
+    available: boolean;
+    price?: string;
+    image?: string;
+    imagePos?: string;
+    platforms?: Plataforma[];
+    brand?: string;
+    icon?: string;
+};
+
+const CATEGORIAS = {
+    sandbox: "Sandbox",
+    supervivencia: "Supervivencia",
+    accion: "Shooter y acción",
+    coop: "Party y coop",
+    roleplay: "Roleplay",
+    simulacion: "Simulación",
+    voz: "Voz y bots",
+};
+
+// Juegos sin plan propio: se montan bajo pedido por Discord con su egg de Pterodactyl.
+const pedido = (name: string, category: Juego["category"], steamId: number, image = STEAM(steamId)): Juego =>
+    ({ name, category, link: DISCORD, available: false, image });
+
+const games: Juego[] = [
+    { name: "Minecraft: Java", category: "sandbox", price: "0,75€", link: "/tienda/minecraft", available: true,
+      image: "https://images.igdb.com/igdb/image/upload/t_cover_big/co49x5.jpg" },
+    { name: "Minecraft: Bedrock", category: "sandbox", price: "0,75€", link: "/tienda/minecraft", available: true,
+      image: "/images/inicio/hero/nether.webp", imagePos: "60% center", platforms: ["pc", "movil"] },
+    { name: "Hytale", category: "sandbox", price: "0,75€", link: "/tienda/hytale", available: true,
+      image: "/images/tienda/hytale/hytale-wallpaper.jpg", imagePos: "45% center" },
+    { name: "TeamSpeak 3", category: "voz", price: "0,99€", link: "/tienda/teamspeak3", available: true,
+      image: "/images/tienda/teamspeak3/ts-bg.webp", imagePos: "30% center", platforms: ["pc", "movil"] },
+
+    pedido("Rust", "supervivencia", 252490),
+    pedido("ARK: Survival Evolved", "supervivencia", 346110, "https://cdn.cloudflare.steamstatic.com/steam/apps/346110/library_600x900.jpg"),
+    pedido("ARK: Survival Ascended", "supervivencia", 2399830),
+    pedido("FiveM (GTA V)", "roleplay", 271590),
+    pedido("Counter-Strike 2", "accion", 730),
+    pedido("Palworld", "supervivencia", 1623730),
+    pedido("Terraria", "sandbox", 105600),
+    pedido("Valheim", "supervivencia", 892970),
+    pedido("7 Days to Die", "supervivencia", 251570),
+    pedido("Project Zomboid", "supervivencia", 108600),
+    pedido("DayZ", "supervivencia", 221100),
+    pedido("Satisfactory", "sandbox", 526870),
+    pedido("Enshrouded", "supervivencia", 1203620),
+    pedido("V Rising", "supervivencia", 1604030),
+    pedido("Conan Exiles", "supervivencia", 440900),
+    pedido("Sons of the Forest", "supervivencia", 1326470),
+    pedido("The Forest", "supervivencia", 242760),
+    pedido("Unturned", "supervivencia", 304930),
+    pedido("Garry's Mod", "sandbox", 4000),
+    pedido("Among Us", "coop", 945360),
+    pedido("Euro Truck Simulator 2", "simulacion", 227300),
+    pedido("Assetto Corsa", "simulacion", 244210),
+    pedido("BeamNG.drive", "simulacion", 284160),
+    pedido("Kerbal Space Program", "simulacion", 220200),
+    pedido("RedM (Red Dead Redemption 2)", "roleplay", 1174180),
+    pedido("Factorio", "sandbox", 427520),
+    pedido("Space Engineers", "sandbox", 244850),
+    pedido("Core Keeper", "sandbox", 1621690),
+    pedido("Don't Starve Together", "supervivencia", 322330),
+    pedido("Arma 3", "accion", 107410),
+    pedido("Squad", "accion", 393380),
+    pedido("Insurgency: Sandstorm", "accion", 581320),
+    pedido("Left 4 Dead 2", "accion", 550),
+    pedido("Team Fortress 2", "accion", 440),
+    pedido("Killing Floor 2", "accion", 232090),
+    pedido("SCP: Secret Laboratory", "accion", 700330),
+    pedido("Risk of Rain 2", "coop", 632360),
+    pedido("Mordhau", "accion", 629760),
+    pedido("Mount & Blade II: Bannerlord", "accion", 261550),
+    pedido("Icarus", "supervivencia", 1149460),
+    pedido("Soulmask", "supervivencia", 2646460),
+    pedido("Abiotic Factor", "supervivencia", 427410),
+    pedido("The Isle", "supervivencia", 376210),
+    pedido("Astroneer", "sandbox", 361420),
+
+    { name: "Bots de Discord", category: "voz", link: DISCORD, available: false, platforms: [],
+      brand: "radial-gradient(circle at 50% 35%, #7983f5 0%, #5865f2 45%, #2b2f8a 100%)", icon: "fab fa-discord" },
 ];
+
+// Mosaico de la card "+100 juegos más": juegos con egg que no salen en la rejilla
+const masJuegos = [211820, 602960, 544550, 228380, 1169040, 383120].map((id) => STEAM(id));
+
+// Collage del fondo del hero
+const collage = [252490, 892970, 1623730, 271590, 105600, 251570, 730, 221100].map((id) => STEAM(id));
 ---
 
 <MainLayout
@@ -132,54 +114,225 @@ const games = [
         ]),
     ]}
 >
-    <div
-        class="relative bg-[#0b0b0b] min-h-screen text-white pt-32 pb-24 overflow-hidden"
-    >
-        <!-- Fondo decorativo -->
-        <div class="absolute inset-0 z-0">
-            <div class="absolute inset-0 opacity-[0.03] mix-blend-overlay">
-            </div>
+    <!-- Hero -->
+    <section class="relative overflow-clip pt-32 pb-14 md:pb-16 bg-primary">
+        <div class="absolute inset-0 grid grid-cols-4 md:grid-cols-8 gap-3 -rotate-6 scale-125 opacity-[0.6] blur-[1px] pointer-events-none collage" aria-hidden="true" data-no-reveal>
+            {collage.map((src) => <img src={src} alt="" class="w-full aspect-[2/3] object-cover rounded-lg" loading="lazy" />)}
+            {collage.map((src) => <img src={src} alt="" class="w-full aspect-[2/3] object-cover rounded-lg" loading="lazy" />)}
         </div>
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(16,16,16,0.65)_0%,rgba(16,16,16,0.78)_45%,#101010_85%)]" aria-hidden="true"></div>
 
         <div class="container mx-auto px-6 relative z-10">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h1
-                    class="text-4xl md:text-5xl lg:text-6xl font-poppins font-bold mb-6"
-                >
-                    Nuestros <span class="text-[#fc7c04]">Juegos</span>
+            <nav class="text-xs text-gray-500 mb-8 max-w-6xl mx-auto" aria-label="Migas de pan">
+                <a href="/" class="hover:text-white transition-colors">Inicio</a>
+                <span class="mx-1.5">/</span>
+                <span class="text-gray-300">Juegos</span>
+            </nav>
+
+            <div class="text-center max-w-3xl mx-auto">
+                <h1 class="text-4xl md:text-6xl font-poppins font-extrabold uppercase tracking-tight leading-[1.05]">
+                    Hosting de servidores <span class="text-secondary">de juegos</span>
                 </h1>
-                <p class="text-xl text-gray-400 font-inter">
-                    Este es el catálogo de juegos compatibles con el hosting de
-                    Vhost: todo lo que funciona en el panel Pterodactyl se puede
-                    alojar. Los juegos con planes propios están en la
-                    <a
-                        href="/tienda/tienda"
-                        class="text-secondary hover:underline">tienda</a
-                    >; si el tuyo no aparece, pídenoslo por Discord.
+                <p class="text-base md:text-lg text-gray-300 mt-6">
+                    Monta un servidor privado para jugar con tus amigos o tu comunidad, con nodos en España,
+                    anti-DDoS y soporte en español. Todo lo que funciona en el panel Pterodactyl se puede alojar:
+                    si tu juego no aparece, pídenoslo por Discord.
                 </p>
+
+                <a
+                    href={SITE.trustpilot}
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-flex items-center gap-3 mt-7 text-sm text-gray-300 hover:text-white transition-colors whitespace-nowrap"
+                >
+                    <span class="flex gap-[2px]" aria-hidden="true">
+                        {Array.from({ length: 5 }).map(() => (
+                            <span class="w-5 h-5 flex items-center justify-center bg-[#00b67a]">
+                                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5"><path fill="#fff" d="M12 1.5l3.09 7.36 7.91.62-6.02 5.18 1.84 7.74L12 18.27 5.18 22.4l1.84-7.74L1 9.48l7.91-.62z" /></svg>
+                            </span>
+                        ))}
+                    </span>
+                    Opiniones en <strong class="text-white" style="font-family: Helvetica, Arial, sans-serif">Trustpilot</strong>
+                </a>
             </div>
 
-            <div
-                class="grid grid-cols-2 lg:grid-cols-4 xl:grid-cols-6 gap-6 w-full max-w-[1400px] mx-auto"
-            >
-                {
-                    games.map((game) => (
-                        <GameCard
-                            name={game.name}
-                            image={game.image}
-                            price={game.price}
-                            link={game.link}
-                            available={game.available}
+            <!-- Barra de filtros: buscador + disponibilidad arriba, categorías debajo -->
+            <div id="filtros-juegos" class="max-w-6xl mx-auto mt-12 flex flex-col gap-3">
+                <div class="flex flex-col md:flex-row gap-3">
+                    <label class="relative flex-1">
+                        <span class="sr-only">Buscar juego</span>
+                        <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-sm" aria-hidden="true"></i>
+                        <input
+                            id="buscar-juego"
+                            type="search"
+                            placeholder={`Buscar entre ${games.length} juegos...`}
+                            autocomplete="off"
+                            class="w-full h-12 pl-11 pr-4 rounded-xl bg-[#181818] border border-[#2a2a2a] text-sm text-white placeholder:text-gray-500 focus:outline-none focus:border-secondary/70 transition-colors"
                         />
-                    ))
-                }
+                    </label>
+                    <div class="flex gap-1 p-1 rounded-xl bg-[#181818] border border-[#2a2a2a] shrink-0" role="group" aria-label="Disponibilidad">
+                        <button type="button" class="filtro-est is-active" data-est="todos">Todos</button>
+                        <button type="button" class="filtro-est" data-est="disponible">Con planes</button>
+                        <button type="button" class="filtro-est" data-est="pedido">Bajo pedido</button>
+                    </div>
+                </div>
+                <div class="flex md:flex-wrap md:justify-center gap-2 overflow-x-auto md:overflow-visible sin-scrollbar pr-10 md:pr-0 [mask-image:linear-gradient(to_right,#000_80%,transparent)] md:[mask-image:none]" role="group" aria-label="Categoría">
+                    <button type="button" class="filtro-cat is-active" data-cat="todos">Todos</button>
+                    {Object.entries(CATEGORIAS).map(([k, v]) => (
+                        <button type="button" class="filtro-cat" data-cat={k}>{v}</button>
+                    ))}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catálogo -->
+    <section class="bg-primary pb-20 md:pb-24">
+        <div class="container mx-auto px-6">
+            <p id="contador-juegos" class="max-w-6xl mx-auto text-sm text-gray-500 mb-5" aria-live="polite">
+                {games.length} juegos
+            </p>
+
+            <div id="grid-juegos" class="relative scroll-mt-48 max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-5">
+                {games.map((g) => <GameCard {...g} />)}
+
+                <!-- Siempre visible: el resto del catálogo de eggs de Pterodactyl, bajo pedido -->
+                <a
+                    href={DISCORD}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group relative aspect-[3/4.2] rounded-xl overflow-hidden border-2 border-dashed border-secondary/40 bg-[#181818] transition duration-300 hover:-translate-y-1.5 hover:border-secondary hover:shadow-[0_18px_40px_-16px_rgba(252,124,4,0.45)]"
+                >
+                    <div class="absolute inset-0 grid grid-cols-3 gap-1 p-1 opacity-40 transition duration-500 group-hover:opacity-55 group-hover:scale-105" aria-hidden="true">
+                        {masJuegos.map((src) => <img src={src} alt="" loading="lazy" decoding="async" class="w-full h-full object-cover rounded" />)}
+                    </div>
+                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(16,16,16,0.55)_0%,#101010_85%)]" aria-hidden="true"></div>
+
+                    <div class="relative h-full flex flex-col items-center justify-center text-center p-4">
+                        <span class="font-poppins font-extrabold text-secondary leading-none text-6xl md:text-7xl tracking-tight">+100</span>
+                        <span class="font-poppins font-extrabold uppercase text-white text-lg leading-tight mt-1">juegos más</span>
+                        <span class="text-xs text-gray-400 mt-3 max-w-[14rem]">Todo lo que tenga egg en Pterodactyl. Dinos cuál y te lo montamos.</span>
+                        <span class="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-white px-3.5 py-2 rounded-full bg-white/[0.06] border border-white/15 transition-colors duration-300 group-hover:bg-secondary group-hover:border-secondary">
+                            <i class="fab fa-discord" aria-hidden="true"></i>
+                            Pídelo por Discord
+                        </span>
+                    </div>
+                </a>
             </div>
 
-            <SupportOptions
-                title="¿No encuentras tu juego?"
-                subtitle="Podemos alojar prácticamente cualquier juego que sea compatible con Pterodactyl. Abre un ticket en nuestro Discord y prepararemos un servidor a medida para ti."
-                backgroundClass="bg-transparent"
-            />
+            <p id="sin-resultados" class="hidden max-w-6xl mx-auto text-center text-gray-400 py-10">
+                No hay ningún juego con ese filtro. Prueba con otro nombre o pídenoslo por Discord.
+            </p>
         </div>
-    </div>
+    </section>
+
+    <!-- 150+: eggs de juegos de la comunidad de Pterodactyl (github.com/pelican-eggs:
+         games-steamcmd ~117, games-standalone ~50, minecraft, voice). La rejilla solo
+         enseña una selección; si funciona en Pterodactyl, se puede alojar. -->
+    <GamesMarquee count={150} />
+
+    <ComoFuncionaPedido />
+
 </MainLayout>
+
+<style>
+    /* El collage se desvanece hacia abajo: sin bordes duros al cortarse la sección */
+    .collage {
+        mask-image: linear-gradient(to bottom, #000 30%, transparent 85%);
+        -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 85%);
+    }
+    .sin-scrollbar {
+        scrollbar-width: none;
+    }
+    .sin-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    .filtro-cat,
+    .filtro-est {
+        @apply px-3.5 h-10 rounded-lg text-sm font-medium text-gray-400 whitespace-nowrap transition-colors duration-200 hover:text-white;
+    }
+    /* En móvil los 3 botones de disponibilidad se reparten todo el ancho */
+    .filtro-est {
+        @apply flex-1 md:flex-none;
+    }
+    .filtro-cat {
+        @apply shrink-0 bg-[#181818] border border-[#2a2a2a] rounded-full px-4 hover:border-secondary/50;
+    }
+    .filtro-cat.is-active {
+        @apply border-secondary;
+    }
+    .filtro-cat.is-active,
+    .filtro-est.is-active {
+        @apply bg-secondary text-white;
+    }
+</style>
+
+<!-- Sin JS no hay onload que muestre las portadas -->
+<noscript><style is:inline>.game-card .cover { opacity: 1 !important; }</style></noscript>
+
+<script>
+    import { filtrarConAnimacion } from "../scripts/transiciones";
+
+    const sinAcentos = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    const input = document.getElementById("buscar-juego") as HTMLInputElement;
+    const grid = document.getElementById("grid-juegos")!;
+    const cards = [...grid.querySelectorAll<HTMLElement>(".game-card")];
+    const contador = document.getElementById("contador-juegos")!;
+    const vacio = document.getElementById("sin-resultados")!;
+    let cat = "todos";
+    let est = "todos";
+
+    function aplicar() {
+        const q = sinAcentos(input.value);
+        let n = 0;
+        for (const c of cards) {
+            const ok =
+                (!q || c.dataset.name!.includes(q)) &&
+                (cat === "todos" || c.dataset.cat === cat) &&
+                (est === "todos" || c.dataset.status === est);
+            c.classList.toggle("hidden", !ok);
+            if (ok) n++;
+        }
+        contador.textContent = n === 1 ? "1 juego" : `${n} juegos`;
+        const estabaOculto = vacio.classList.contains("hidden");
+        vacio.classList.toggle("hidden", n > 0);
+        if (estabaOculto && n === 0) vacio.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 150, fill: "backwards" });
+    }
+
+    // Todos los hijos del grid (también la card "+100") se recolocan con FLIP
+    const filtrar = () => filtrarConAnimacion(grid, [...grid.children] as HTMLElement[], aplicar);
+
+    function grupo(selector: string, set: (v: string) => void, attr: string) {
+        const botones = document.querySelectorAll<HTMLButtonElement>(selector);
+        botones.forEach((b) =>
+            b.addEventListener("click", () => {
+                if (b.classList.contains("is-active")) return;
+                botones.forEach((o) => {
+                    o.classList.toggle("is-active", o === b);
+                    o.setAttribute("aria-pressed", String(o === b));
+                });
+                set(b.dataset[attr]!);
+                filtrar();
+            })
+        );
+    }
+
+    // Las portadas de las cards ocultas no se descargan (lazy + display:none): si no se
+    // precargan, al filtrar la card entra sin imagen y esta aparece de golpe después.
+    let precargado = false;
+    function precargar() {
+        if (precargado) return;
+        precargado = true;
+        grid.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((img) => (img.loading = "eager"));
+    }
+    const filtros = document.getElementById("filtros-juegos")!;
+    ["pointerenter", "focusin", "touchstart"].forEach((ev) => filtros.addEventListener(ev, precargar, { once: true, passive: true }));
+    const ahorro = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (!ahorro) {
+        addEventListener("load", () => ("requestIdleCallback" in window ? requestIdleCallback(precargar, { timeout: 3000 }) : setTimeout(precargar, 1500)));
+    }
+
+    grupo(".filtro-cat", (v) => (cat = v), "cat");
+    grupo(".filtro-est", (v) => (est = v), "est");
+    input.addEventListener("input", filtrar);
+</script>

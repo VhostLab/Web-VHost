@@ -1,0 +1,285 @@
+---
+// Paisaje nevado en pixel art que se apoya sobre el footer en Navidad: pinos,
+// casitas con humo en la chimenea y ventanas que titilan, estrellas y un trineo
+// con renos que cruza el cielo y vuelve.
+// - Lo fijo (pinos, casas, suelo) es un SVG de fondo, definido una sola vez.
+// - Lo animado (humo, ventanas, estrellas) es una capa SVG pequeña por tramo.
+// - El trineo cruza toda la franja. Todo es CSS: sin JS, y con "reducir
+//   movimiento" se queda quieto y sin trineo.
+import PixelArt from "./PixelArt.astro";
+
+const W = 240; // ancho del tramo que se repite (en píxeles del dibujo)
+const H = 38; // alto del dibujo (8 filas de cielo extra para trineo y estrellas)
+const G = 32; // fila donde empieza el suelo
+const TILES = 3; // tramos: 3 × 960 px cubren pantallas muy anchas
+
+const rects: string[] = [];
+const px = (x: number, y: number, w: number, h: number, fill: string) =>
+  rects.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`);
+
+const SNOW = "#ffffff";
+const SNOW_SHADE = "#dfe9f5";
+const windows: { x: number; y: number }[] = [];
+const chimneys: { x: number; y: number }[] = [];
+
+// Pino de tres pisos con nieve en el borde de cada piso. cx = eje del árbol.
+function pine(cx: number, h: number) {
+  px(cx - 1, G - 2, 2, 2, "#4a2f1d"); // tronco
+  const F = h - 2;
+  const t0 = Math.round(F * 0.3);
+  const t1 = Math.round(F * 0.33);
+  const tiers = [t0, t1, F - t0 - t1];
+  let y = G - h;
+  tiers.forEach((t, k) => {
+    for (let j = 0; j < t; j++, y++) {
+      const hw = 1 + k + j;
+      px(cx - hw, y, hw, 1, "#24563c"); // mitad iluminada
+      px(cx, y, hw, 1, "#1b4230"); // mitad en sombra
+      if (j === 0) px(cx - hw, y, hw * 2, 1, SNOW); // nieve encima del piso
+      if (j === 1) {
+        px(cx - hw, y, 1, 1, SNOW);
+        px(cx + hw - 1, y, 1, 1, SNOW_SHADE);
+      }
+    }
+  });
+}
+
+// Casita con tejado nevado escalonado, chimenea, puerta y ventanas encendidas.
+function house(x: number, w: number, wallH: number, wall: string) {
+  const top = G - wallH;
+  px(x, top, w, wallH, wall);
+  let r = 0;
+  for (let left = x - 1, right = x + w + 1; right - left >= 2; left += 2, right -= 2, r++) {
+    const y = top - 1 - r;
+    const mid = Math.floor((left + right) / 2);
+    px(left, y, mid - left, 1, r === 0 ? "#c9d6e6" : SNOW);
+    px(mid, y, right - mid, 1, r === 0 ? "#c9d6e6" : SNOW_SHADE);
+  }
+  const cx = x + w - 6;
+  px(cx, top - r + 1, 3, r - 1, "#3b2a22");
+  px(cx - 1, top - r, 5, 1, SNOW);
+  chimneys.push({ x: cx + 1, y: top - r - 1 });
+  px(x + 3, G - 5, 4, 5, "#2a1610");
+  const win = (wx: number) => {
+    px(wx, top + 2, 4, 3, "#ffcf5a");
+    px(wx + 2, top + 2, 1, 3, "#e09a2a");
+    windows.push({ x: wx, y: top + 2 });
+  };
+  win(x + w - 8);
+  if (w >= 18) win(x + 9);
+}
+
+pine(12, 20);
+pine(24, 13);
+house(36, 22, 8, "#6b3420");
+pine(70, 17);
+pine(83, 22);
+house(98, 18, 7, "#2f3f5e");
+pine(127, 14);
+pine(141, 19);
+pine(155, 11);
+pine(170, 16);
+house(182, 20, 7, "#7a4a2a");
+pine(214, 21);
+pine(229, 12);
+
+for (const [x, w] of [[0, 7], [17, 10], [58, 7], [76, 12], [120, 9], [134, 13], [163, 11], [205, 14], [224, 10]])
+  px(x, G - 1, w, 1, SNOW);
+px(0, G, W, H - G - 1, SNOW);
+px(0, H - 1, W, 1, SNOW_SHADE);
+
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges">${rects.join("")}</svg>`;
+const tileCss = `.snow-tile{background-image:url("data:image/svg+xml,${encodeURIComponent(svg)}")}`;
+
+// Pseudoaleatorio con semilla fija: el HTML sale igual en cada build.
+let seed = 11;
+const rand = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+const stars = Array.from({ length: 14 }, () => ({
+  x: Math.floor(rand() * W),
+  y: 1 + Math.floor(rand() * 8),
+  dur: (2.5 + rand() * 3).toFixed(1),
+  delay: (-rand() * 5).toFixed(1),
+}));
+const flicker = windows.map(() => ({ dur: (3 + rand() * 4).toFixed(1), delay: (-rand() * 6).toFixed(1) }));
+
+// Trineo con Papá Noel y dos renos (mira a la derecha). Letras = colores.
+const SLEIGH = [
+  "....RW..................................",
+  "...RRR.................A.A..........A.A.",
+  "...FF...................AA...........AA.",
+  "..WWRR..................BBN..........BBN",
+  "Y.RRRRRRRRRR....B......BB....B......BB..",
+  "YRRRRRRRRRRRRLLLBBBBBBBBB..LLBBBBBBBBB..",
+  ".YYYYYYYYYYYY....BBBBBBB......BBBBBBB...",
+  "..Y.......Y..Y...B.B.B.B......B.B.B.B...",
+  ".YYYYYYYYYYYYY..........................",
+];
+const SLEIGH_PALETTE = {
+  R: "#d62828",
+  W: "#ffffff",
+  F: "#f2c29b",
+  Y: "#f2c14e",
+  B: "#8a5a35",
+  A: "#e3c9a0",
+  N: "#ff3b3b",
+  L: "#c9a46a",
+};
+---
+
+<style is:inline set:html={tileCss}></style>
+
+<div class="snow-scene bg-primary" aria-hidden="true">
+  <div class="snow-row">
+    {
+      Array.from({ length: TILES }, () => (
+        <div class="snow-tile">
+          <svg viewBox={`0 0 ${W} ${H}`} shape-rendering="crispEdges">
+            {stars.map((s) => (
+              <rect class="star" x={s.x} y={s.y} width="1" height="1" style={`animation-duration:${s.dur}s;animation-delay:${s.delay}s`} />
+            ))}
+            {windows.map((w, i) => (
+              <rect class="glow" x={w.x} y={w.y} width="4" height="3" style={`animation-duration:${flicker[i].dur}s;animation-delay:${flicker[i].delay}s`} />
+            ))}
+            {chimneys.map((c, i) =>
+              [0, 1, 2].map((k) => (
+                <rect class="smoke" x={c.x} y={c.y} width="2" height="2" style={`animation-delay:${-(k * 1.4 + i * 0.6).toFixed(1)}s`} />
+              )),
+            )}
+          </svg>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="sleigh">
+    <div class="sleigh-bob">
+      <PixelArt grid={SLEIGH} palette={SLEIGH_PALETTE} style="width:120px;display:block" />
+    </div>
+  </div>
+</div>
+
+<style>
+  .snow-scene {
+    position: relative;
+    overflow: hidden;
+    --h: 114px;
+  }
+  @media (min-width: 768px) {
+    .snow-scene {
+      --h: 152px;
+    }
+  }
+  .snow-row {
+    display: flex;
+    justify-content: center;
+    height: var(--h);
+  }
+  .snow-tile {
+    flex: none;
+    position: relative;
+    height: 100%;
+    aspect-ratio: 240 / 38;
+    background-size: 100% 100%;
+    image-rendering: pixelated;
+  }
+  .snow-tile svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Estrellas que titilan */
+  .star {
+    fill: #fff;
+    opacity: 0.2;
+    animation: twinkle ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    50% {
+      opacity: 0.9;
+    }
+  }
+
+  /* Ventanas: un brillo cálido que sube y baja como una chimenea encendida */
+  .glow {
+    fill: #fff6c8;
+    opacity: 0;
+    animation: glow ease-in-out infinite;
+  }
+  @keyframes glow {
+    40% {
+      opacity: 0.1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+    60% {
+      opacity: 0.15;
+    }
+  }
+
+  /* Humo: bocanadas que suben, se desplazan con el viento y se deshacen */
+  .smoke {
+    fill: #cfd6df;
+    opacity: 0;
+    animation: smoke 4.2s ease-out infinite;
+  }
+  @keyframes smoke {
+    0% {
+      opacity: 0;
+      transform: translate(0, 0);
+    }
+    15% {
+      opacity: 0.7;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(3px, -11px);
+    }
+  }
+
+  /* Trineo: cruza de izquierda a derecha, da la vuelta fuera de la pantalla y regresa un poco más bajo */
+  .sleigh {
+    position: absolute;
+    left: 0;
+    top: 4px;
+    animation: sleigh 26s linear infinite;
+  }
+  @keyframes sleigh {
+    0% {
+      transform: translateX(-160px) translateY(0) scaleX(1);
+    }
+    46% {
+      transform: translateX(calc(100vw + 40px)) translateY(0) scaleX(1);
+    }
+    50% {
+      transform: translateX(calc(100vw + 40px)) translateY(14px) scaleX(-1);
+    }
+    96% {
+      transform: translateX(-160px) translateY(14px) scaleX(-1);
+    }
+    100% {
+      transform: translateX(-160px) translateY(0) scaleX(1);
+    }
+  }
+  .sleigh-bob {
+    animation: bob 1.4s ease-in-out infinite;
+  }
+  @keyframes bob {
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sleigh {
+      display: none;
+    }
+    .star,
+    .glow,
+    .smoke {
+      animation: none;
+    }
+  }
+</style>

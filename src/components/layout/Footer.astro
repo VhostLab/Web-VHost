@@ -1,56 +1,163 @@
 ---
 // src/components/layout/Footer.astro
+import TrustpilotCTA from "@components/ui/TrustpilotCTA.astro";
+import vhostLogo from "/src/images/vhost-hosting-services-naranja.svg";
+import SnowScene from "@components/seasonal/SnowScene.astro";
+import { THEMES, getTheme } from "@data/promos";
+
+// Logo de temporada (con gorro, etc.): lleva espacio arriba para el adorno.
+const seasonLogo = THEMES[getTheme()].logos?.footer;
+const scene = THEMES[getTheme()].footerScene;
+
+const { class: className = "" } = Astro.props;
+
+const columns = [
+  {
+    title: "Juegos",
+    links: [
+      { label: "Minecraft", href: "/tienda/minecraft" },
+      { label: "Hytale", href: "/tienda/hytale" },
+      { label: "Rust", href: "/tienda/rust" },
+      { label: "ARK", href: "/tienda/ark" },
+      { label: "GTA V", href: "/tienda/gta5" },
+      { label: "TeamSpeak 3", href: "/tienda/teamspeak3" },
+      { label: "Ver todos los juegos", href: "/juegos" },
+    ],
+  },
+  {
+    title: "Utilidades",
+    links: [
+      { label: "Calculadora de RAM", href: "/utilidades/calculadora-ram/" },
+      { label: "Comprobador de mods", href: "/utilidades/comprobador-mods/" },
+      { label: "Generador de MOTD", href: "/utilidades/generador-motd/" },
+      { label: "Registros DNS", href: "/utilidades/registros-dns/" },
+      { label: "Todas las utilidades", href: "/utilidades/" },
+    ],
+  },
+  {
+    title: "Empresa",
+    links: [
+      { label: "Soporte", href: "/soporte" },
+      { label: "Blog", href: "/blog" },
+      { label: "Partners", href: "/partners" },
+      { label: "Branding", href: "/branding" },
+      { label: "Área de clientes", href: "https://billing.vhost.tech" },
+      { label: "Panel de control", href: "https://dashboard.vhost.tech" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { label: "Aviso legal", href: "/aviso-legal" },
+      { label: "Política de privacidad", href: "/politica-privacidad" },
+      { label: "Política de cookies", href: "/politica-cookies" },
+      { label: "Términos y condiciones", href: "/terminos-condiciones" },
+    ],
+  },
+];
+
+const isExternal = (href: string) => href.startsWith("http");
+const socialBtn =
+  "w-11 h-11 flex items-center justify-center rounded-lg bg-[#181818] border border-[#2A2A2A] text-white hover:border-secondary hover:text-secondary transition-colors duration-200";
+const payChip =
+  "h-8 min-w-[52px] px-2.5 inline-flex items-center justify-center rounded-md bg-white";
 ---
-<footer>
-  <!-- Banda de métodos de pago -->
-  <div class="bg-secondary py-1">
-    <div class="container mx-auto px-6 flex justify-center space-x-6">
-      <i class="fab fa-cc-visa text-2xl text-white transform transition-transform duration-200 hover:scale-110"></i>
-      <i class="fab fa-cc-mastercard text-2xl text-white transform transition-transform duration-200 hover:scale-110"></i>
-      <i class="fab fa-cc-paypal text-2xl text-white transform transition-transform duration-200 hover:scale-110"></i>
-    </div>
-  </div>
 
-  <!-- Enlaces legales -->
-  <div class="bg-[#0a0a0a] py-4 border-t border-secondary/20">
-    <div class="container mx-auto px-6">
-      <div class="flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-6 text-sm">
-        <a href="/aviso-legal" class="text-gray-400 hover:text-secondary transition-colors duration-200">
-          Aviso Legal
+{scene && <SnowScene />}
+<footer class={`bg-[#0b0b0b] ${scene ? "" : "border-t border-[#2A2A2A]"} text-[#9A9A9A] font-inter ${className}`}>
+  <div class="container mx-auto px-6 lg:px-16 pt-16">
+    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-[1.7fr_repeat(4,minmax(0,1fr))] gap-x-10 gap-y-12">
+      <!-- Marca -->
+      <div class="col-span-2 md:col-span-4 lg:col-span-1 flex flex-col gap-5 lg:pr-6">
+        <a href="/" aria-label="Vhost, inicio">
+          {seasonLogo ? (
+            <img
+              src={seasonLogo}
+              alt="VHost Hosting Services"
+              width="204"
+              height="67"
+              class="w-[204px] h-auto -mt-[11px]"
+              loading="lazy"
+            />
+          ) : (
+            <img
+              src={vhostLogo.src}
+              alt="VHost Hosting Services"
+              width="204"
+              height="56"
+              class="w-[204px] h-auto"
+              loading="lazy"
+            />
+          )}
         </a>
-        <span class="hidden sm:inline text-gray-600">|</span>
-        <a href="/politica-privacidad" class="text-gray-400 hover:text-secondary transition-colors duration-200">
-          Política de Privacidad
-        </a>
-        <span class="hidden sm:inline text-gray-600">|</span>
-        <a href="/politica-cookies" class="text-gray-400 hover:text-secondary transition-colors duration-200">
-          Política de Cookies
-        </a>
-        <span class="hidden sm:inline text-gray-600">|</span>
-        <a href="/terminos-condiciones" class="text-gray-400 hover:text-secondary transition-colors duration-200">
-          Términos y Condiciones
-        </a>
-        <span class="hidden sm:inline text-gray-600">|</span>
-        <a href="/blog" class="text-gray-400 hover:text-secondary transition-colors duration-200">
-          Blog
-        </a>
-        <span class="hidden sm:inline text-gray-600">|</span>
-        <a href="/branding" class="text-gray-400 hover:text-secondary transition-colors duration-200">
-          Branding
-        </a>
+        <p class="text-[15px] leading-6 max-w-sm">
+          Hosting de servidores de juegos con nodos propios en España, precios
+          bajos y soporte humano 24/7.
+        </p>
+        <div class="flex gap-2.5">
+          <a href="https://discord.vhost.tech" target="_blank" rel="noopener" aria-label="Discord" class={socialBtn}>
+            <i class="fab fa-discord text-lg" aria-hidden="true"></i>
+          </a>
+          <a href="https://x.com/VhostTech" target="_blank" rel="noopener" aria-label="X (Twitter)" class={socialBtn}>
+            <svg viewBox="0 0 24 24" class="w-4 h-4" aria-hidden="true">
+              <path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932zM17.61 20.644h2.039L6.486 3.24H4.298z" />
+            </svg>
+          </a>
+          <a href="mailto:vhostts3@gmail.com" aria-label="Email" class={socialBtn}>
+            <i class="fas fa-envelope text-base" aria-hidden="true"></i>
+          </a>
+        </div>
+        <TrustpilotCTA variant="link" />
       </div>
-    </div>
-  </div>
 
-  <!-- Banda de copyright -->
-  <div class="bg-primary py-4">
-    <div class="container mx-auto px-6 text-center">
-      <p class="text-gray-400 text-sm">
+      <!-- Columnas de enlaces -->
+      {columns.map((col) => (
+        <nav aria-label={col.title} class="flex flex-col gap-4">
+          <h2 class="font-poppins text-[13px] font-semibold tracking-[0.12em] uppercase text-white">
+            {col.title}
+          </h2>
+          <ul class="flex flex-col gap-3">
+            {col.links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="text-[15px] hover:text-secondary transition-colors duration-200"
+                  {...(isExternal(link.href) ? { target: "_blank", rel: "noopener" } : {})}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+    </div>
+
+    <!-- Barra inferior -->
+    <!-- md:pb-20: deja sitio al widget flotante de Discord (fijo abajo a la derecha) -->
+    <div class="mt-14 border-t border-[#2A2A2A] pt-6 pb-6 md:pb-20 flex flex-col md:flex-row items-center justify-between gap-5">
+      <p class="text-sm text-center md:text-left">
         © <span id="current-year"></span> Vhost Hosting Services. Todos los derechos reservados.
       </p>
+      <ul class="flex flex-wrap justify-center gap-2" aria-label="Métodos de pago">
+        <li class={payChip} title="Visa">
+          <span class="text-sm font-extrabold italic tracking-wide text-[#1A1F71]">VISA</span>
+        </li>
+        <li class={payChip} title="Mastercard">
+          <svg viewBox="0 0 38 24" class="w-8 h-5" role="img" aria-label="Mastercard">
+            <circle cx="14" cy="12" r="10" fill="#EB001B" />
+            <circle cx="24" cy="12" r="10" fill="#F79E1B" fill-opacity="0.9" />
+          </svg>
+        </li>
+        <li class={payChip} title="PayPal">
+          <span class="text-[13px] font-extrabold italic text-[#003087]">Pay<span class="text-[#0079C1]">Pal</span></span>
+        </li>
+        <li class={payChip} title="Bizum">
+          <span class="text-sm font-extrabold text-[#05A3B5]">bizum</span>
+        </li>
+      </ul>
     </div>
   </div>
 
-  <!-- Ahora con type="module" -->
   <script type="module" src="/scripts/footer-year.js"></script>
 </footer>
