@@ -1,112 +1,76 @@
 ---
-export interface Caracteristica {
-  icon: string;
+// Ventajas incluidas en todos los planes (diseño "C - Compacta y sencilla").
+// Iconos de línea en SVG (trazos del diseño), en el naranja de marca.
+interface Caracteristica {
   title: string;
   description: string;
-  proof: string;
+  icon: string; // contenido SVG (viewBox 0 0 24 24, stroke = currentColor)
 }
 
 const caracteristicas: Caracteristica[] = [
   {
-    icon: "fas fa-server",
-    title: "Hardware Empresarial",
-    description:
-      "Rendimiento fluido garantizado con hardware profesional de última generación.",
-    proof: "NVMe + CPUs de alto rendimiento",
-  },
-  {
-    icon: "fas fa-coins",
-    title: "Económico",
-    description:
-      "Precios asequibles y transparentes adaptados para cualquier tipo de presupuesto.",
-    proof: "Desde 0,75 €/mes",
-  },
-  {
-    icon: "fas fa-headset",
     title: "Soporte 24/7",
-    description:
-      "Asistencia técnica inmediata y experta ante cualquier incidencia disponible 24/7.",
-    proof: "En español, por Discord y tickets",
+    description: "Personas reales, en español, por Discord y tickets.",
+    icon: '<path d="M4 14v-3a8 8 0 0 1 16 0v3"/><path d="M4 14h3v6H4z"/><path d="M17 14h3v6h-3z"/>',
   },
   {
-    icon: "fas fa-globe",
-    title: "Baja Latencia",
-    description:
-      "Red global de servidores con conexiones optimizadas para máxima velocidad.",
-    proof: "Nodos en Logroño y Barcelona",
+    title: "Desde 0,75 €/mes",
+    description: "Precios claros, sin costes ocultos ni sorpresas.",
+    icon: '<path d="M3 12 12 3h9v9l-9 9z"/><circle cx="16.5" cy="7.5" r="1.5"/>',
   },
   {
-    icon: "fas fa-bolt",
-    title: "Activación Instantánea",
-    description:
-      "Tu servidor desplegado y listo para usar segundos después de confirmar el pago.",
-    proof: "Online en segundos, sin esperas",
+    title: "Baja latencia",
+    description: "Nodos propios en Logroño y Barcelona.",
+    icon: '<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
   },
   {
-    icon: "fas fa-shield-alt",
+    title: "Activación instantánea",
+    description: "Tu servidor online segundos después del pago.",
+    icon: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  },
+  {
     title: "Protección DDoS",
-    description:
-      "Blindaje perimetral automático ante ataques malintencionados sin coste añadido.",
-    proof: "Incluida en todos los planes",
+    description: "Automática y sin coste añadido.",
+    icon: '<path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/>',
+  },
+  {
+    title: "Hardware empresarial",
+    description: "Discos NVMe y CPUs de alto rendimiento.",
+    icon: '<rect x="6" y="6" width="12" height="12"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
   },
 ];
 ---
 
-<section class="py-20 md:py-24 bg-primary">
-  <div class="container mx-auto px-4 sm:px-6">
-    <h2
-      class="text-3xl sm:text-4xl md:text-5xl font-poppins font-bold text-white text-center mb-4"
-    >
-      ¿Por qué elegirnos?
+<section class="py-16 bg-primary">
+  <div class="container mx-auto px-4 sm:px-6 max-w-[1200px] flex flex-col gap-8">
+    <h2 class="text-2xl md:text-[28px] md:leading-9 font-poppins font-bold text-white">
+      Todo esto viene en <span class="text-secondary">todos los planes</span>
     </h2>
-    <div class="border-t-2 border-secondary w-24 mx-auto mb-4"></div>
-    <p class="text-slate-400 text-center max-w-2xl mx-auto mb-12 md:mb-16">
-      Seis razones que incluiremos en tu servidor de forma predeterminada, sin
-      costes ocultos ni sorpresas.
-    </p>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
       {
-        caracteristicas.map((item, index) => (
-          <div
-            class="feature-card group relative flex flex-col p-7 rounded-2xl bg-white/5 border border-white/10 transition-[border-color,transform,box-shadow] duration-150 ease-out hover:border-secondary/50 hover:-translate-y-1 hover:bg-white/[0.07]"
-          >
-            {/* Número de serie: facilita el escaneo y ancla el orden de lectura */}
-            <span
-              class="absolute top-5 right-6 text-sm font-semibold text-white/15 font-poppins select-none"
+        caracteristicas.map((item) => (
+          <article class="feature-card relative flex items-start gap-3.5 p-5 rounded-xl bg-[#181818] border border-[#2a2a2a] transition-colors duration-150 hover:border-secondary/40">
+            <svg
+              class="flex-none mt-0.5 text-secondary"
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
               aria-hidden="true"
-            >
-              {String(index + 1).padStart(2, "0")}
-            </span>
-
-            {/* Icono con acento unificado de marca */}
-            <div class="icon-wrapper w-12 h-12 rounded-xl flex items-center justify-center mb-5 transition-transform duration-150 ease-out group-hover:scale-110">
-              <i class={`${item.icon} text-lg text-secondary`} />
+              set:html={item.icon}
+            />
+            <div class="min-w-0">
+              <h3 class="mb-1 font-poppins font-semibold text-[17px] leading-6 text-white">
+                {item.title}
+              </h3>
+              <p class="text-sm leading-[22px] text-[#9a9a9a]">{item.description}</p>
             </div>
-
-            <h3 class="text-lg font-bold text-white mb-2 transition-colors duration-150 group-hover:text-secondary">
-              {item.title}
-            </h3>
-            <p class="text-slate-400 leading-relaxed text-[15px] mb-4">
-              {item.description}
-            </p>
-
-            {/* Prueba concreta: ancla numérica o dato verificable */}
-            <p class="mt-auto pt-3 border-t border-white/10 text-[13px] font-medium text-slate-300">
-              <i class="fas fa-check text-secondary mr-2 text-xs" />
-              {item.proof}
-            </p>
-          </div>
+          </article>
         ))
       }
     </div>
-
   </div>
 </section>
-
-<style>
-  .icon-wrapper {
-    background-color: rgba(252, 124, 4, 0.12);
-    border: 1px solid rgba(252, 124, 4, 0.25);
-  }
-</style>

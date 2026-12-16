@@ -1,0 +1,87 @@
+---
+// Banda "¡Alojamos N+ juegos!" sobre un mosaico de capturas que se desliza
+// en filas alternas. Decorativo: las imágenes van con alt vacío.
+interface Props {
+    count: number;
+    subtitle?: string;
+    cta?: { label: string; href: string; icon?: string };
+}
+
+const {
+    count,
+    subtitle = "Y si el tuyo no está, te lo montamos",
+    cta = { label: "Pídelo por Discord", href: "https://discord.vhost.tech", icon: "fab fa-discord" },
+} = Astro.props;
+
+const steam = (id: number) =>
+    `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${id}/header.jpg`;
+
+const filas = [
+    ["/images/tienda/minecraft/mc-bg.webp", steam(252490), steam(892970), steam(1623730), steam(271590), steam(105600), steam(1326470)],
+    [steam(251570), steam(730), "/images/inicio/hero/nether.webp", steam(221100), steam(108600), steam(346110), steam(227300)],
+    [steam(4000), steam(550), steam(440), "/images/tienda/hytale/hytale-wallpaper.jpg", steam(526870), steam(1203620), steam(1604030)],
+];
+---
+
+<section class="relative overflow-clip bg-primary py-20 md:py-28">
+    <div class="mosaico absolute inset-0 flex flex-col justify-center gap-4 opacity-40" aria-hidden="true" data-no-reveal>
+        {
+            filas.map((fila, i) => (
+                <div class="fila flex gap-4 w-max" style={`--dur:${70 + i * 12}s;--dir:${i % 2 ? "reverse" : "normal"}`}>
+                    {[...fila, ...fila].map((src) => (
+                        <img
+                            src={src}
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                            class="w-56 md:w-80 aspect-[460/215] object-cover rounded-xl border border-white/10"
+                        />
+                    ))}
+                </div>
+            ))
+        }
+    </div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(16,16,16,0.82)_0%,rgba(16,16,16,0.6)_55%,#101010_100%)]" aria-hidden="true"></div>
+
+    <div class="relative z-10 container mx-auto px-6 text-center">
+        <h2 class="font-poppins font-extrabold uppercase tracking-tight leading-[0.95] text-5xl md:text-7xl text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.6)]">
+            ¡Alojamos <span class="text-secondary">{count}+</span><br />juegos!
+        </h2>
+        <p class="font-poppins font-bold uppercase tracking-[0.12em] text-lg md:text-2xl text-gray-300 mt-6 max-w-xl mx-auto">
+            {subtitle}
+        </p>
+        <a
+            href={cta.href}
+            target={cta.href.startsWith("http") ? "_blank" : undefined}
+            rel={cta.href.startsWith("http") ? "noopener noreferrer" : undefined}
+            class="btn-primary inline-flex items-center gap-2 mt-9"
+        >
+            {cta.icon && <i class={cta.icon} aria-hidden="true" />}
+            {cta.label}
+            <i class="fas fa-arrow-right text-sm" aria-hidden="true"></i>
+        </a>
+    </div>
+</section>
+
+<style>
+    .fila {
+        animation: desliza var(--dur) linear infinite;
+        animation-direction: var(--dir);
+    }
+    /* Cada fila lleva su lista duplicada: moverla media longitud la deja igual */
+    @keyframes desliza {
+        to {
+            transform: translateX(calc(-50% - 0.5rem));
+        }
+    }
+    .mosaico {
+        transform: rotate(-4deg) scale(1.15);
+        mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .fila {
+            animation: none;
+        }
+    }
+</style>

@@ -1,0 +1,89 @@
+---
+// src/components/ui/TrustpilotCTA.astro
+// Invitación a dejar opinión en Trustpilot.
+// - variant="banner": banda completa (home)
+// - variant="compact": tarjeta pequeña (soporte)
+// - variant="link": enlace mínimo (footer)
+import { SITE } from "@data/seo";
+
+export interface Props {
+  variant?: "banner" | "compact" | "link";
+  title?: string;
+  text?: string;
+  backgroundClass?: string;
+}
+
+const {
+  variant = "banner",
+  title = "¿Ya tienes tu servidor con Vhost?",
+  text = "Cuéntanos qué tal te va. Tu opinión ayuda a otros jugadores a elegir y a nosotros a seguir mejorando.",
+  backgroundClass = "bg-[#0b0b0b]",
+} = Astro.props as Props;
+
+const href = SITE.trustpilot;
+const TP_GREEN = "#00b67a";
+---
+
+{variant === "link" && (
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener"
+    aria-label="Opina sobre Vhost en Trustpilot"
+    class="group inline-flex w-fit self-start flex-col gap-2 transition-opacity duration-200 hover:opacity-85"
+  >
+    <span class="flex items-center gap-1.5 text-white font-semibold text-xl leading-none tracking-tight" style="font-family: Helvetica, Arial, sans-serif">
+      <svg viewBox="0 0 24 24" class="w-6 h-6 -mt-0.5" aria-hidden="true">
+        <path fill={TP_GREEN} d="M12 1.5l3.09 7.36 7.91.62-6.02 5.18 1.84 7.74L12 18.27 5.18 22.4l1.84-7.74L1 9.48l7.91-.62z" />
+      </svg>
+      Trustpilot
+    </span>
+    <span class="flex gap-[3px]" aria-hidden="true">
+      {Array.from({ length: 5 }).map(() => (
+        <span class="w-7 h-7 flex items-center justify-center" style={`background:${TP_GREEN}`}>
+          <svg viewBox="0 0 24 24" class="w-5 h-5"><path fill="#fff" d="M12 1.5l3.09 7.36 7.91.62-6.02 5.18 1.84 7.74L12 18.27 5.18 22.4l1.84-7.74L1 9.48l7.91-.62z" /></svg>
+        </span>
+      ))}
+    </span>
+  </a>
+)}
+
+{variant === "compact" && (
+  <section class={`${backgroundClass} text-white px-6 pb-16`}>
+    <div class="max-w-3xl mx-auto flex flex-col sm:flex-row items-center gap-5 rounded-xl border border-white/10 bg-[#0f0f0f] p-6 text-center sm:text-left">
+      <div class="flex shrink-0 gap-0.5" aria-hidden="true">
+        {Array.from({ length: 5 }).map(() => (
+          <span class="w-7 h-7 flex items-center justify-center" style={`background:${TP_GREEN}`}>
+            <svg viewBox="0 0 24 24" class="w-5 h-5"><path fill="#fff" d="M12 1.5l3.09 7.36 7.91.62-6.02 5.18 1.84 7.74L12 18.27 5.18 22.4l1.84-7.74L1 9.48l7.91-.62z" /></svg>
+          </span>
+        ))}
+      </div>
+      <div class="flex-1 font-poppins">
+        <p class="font-semibold text-lg">{title}</p>
+        <p class="text-gray-400 text-sm">{text}</p>
+      </div>
+      <a href={href} target="_blank" rel="noopener" class="btn-secondary shrink-0">
+        Valorar en Trustpilot
+      </a>
+    </div>
+  </section>
+)}
+
+{variant === "banner" && (
+  <section class={`${backgroundClass} text-white py-20 px-6`}>
+    <div class="max-w-4xl mx-auto text-center font-poppins">
+      <div class="flex justify-center gap-1 mb-6" aria-hidden="true">
+        {Array.from({ length: 5 }).map(() => (
+          <span class="w-10 h-10 flex items-center justify-center" style={`background:${TP_GREEN}`}>
+            <svg viewBox="0 0 24 24" class="w-7 h-7"><path fill="#fff" d="M12 1.5l3.09 7.36 7.91.62-6.02 5.18 1.84 7.74L12 18.27 5.18 22.4l1.84-7.74L1 9.48l7.91-.62z" /></svg>
+          </span>
+        ))}
+      </div>
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">{title}</h2>
+      <p class="text-gray-300 text-lg max-w-2xl mx-auto mb-8">{text}</p>
+      <a href={href} target="_blank" rel="noopener" class="btn-secondary inline-flex items-center gap-2">
+        <i class="fas fa-star"></i> Opinar en Trustpilot
+      </a>
+    </div>
+  </section>
+)}

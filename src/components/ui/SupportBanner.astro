@@ -1,3 +1,8 @@
+---
+import { THEMES, getTheme } from "@data/promos";
+const npc = THEMES[getTheme()].mascotSupport ?? "/images/NPCSupport.png";
+---
+
 <section
     class="py-16 md:py-20 bg-[#0b0b0b] border-y border-white/5 relative overflow-hidden"
 >
@@ -39,7 +44,7 @@
                 class="flex-1 flex justify-center md:justify-center order-1 md:order-2"
             >
                 <img
-                    src="/images/NPCSupport.png"
+                    src={npc}
                     alt="Personaje pensando qué plan elegir"
                     class="w-full max-w-[300px] md:max-w-[400px] h-auto drop-shadow-2xl pointer-events-none animate-bounce-slow"
                 />

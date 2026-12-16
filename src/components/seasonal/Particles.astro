@@ -1,0 +1,97 @@
+---
+// Partículas de temporada (nieve, corazones, murciélagos…) cayendo sobre la web.
+// Solo CSS: sin JS, no bloquean clics y se quitan con "reducir movimiento".
+import PixelArt from "./PixelArt.astro";
+import { SHAPES, SHAPE_PALETTE, type Theme } from "@data/promos";
+
+interface Props {
+  particles: NonNullable<Theme["particles"]>;
+}
+const { particles } = Astro.props;
+const grid = SHAPES[particles.shape];
+const isSquare = particles.shape === "square";
+
+// Pseudoaleatorio con semilla fija: el HTML sale igual en cada build.
+let seed = 7;
+const rand = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+
+const items = Array.from({ length: 26 }, (_, i) => {
+  // Los huevos llevan rayas y puntos: algo más grandes para que se lean.
+  const size = isSquare ? 3 + Math.round(rand() * 4) : particles.shape === "egg" ? 18 + Math.round(rand() * 8) : 12 + Math.round(rand() * 8);
+  return {
+    left: (rand() * 100).toFixed(1),
+    size,
+    fall: (14 + rand() * 14).toFixed(1), // segundos en cruzar la pantalla
+    delay: (-rand() * 28).toFixed(1), // negativo: ya están repartidas al cargar
+    sway: (2.5 + rand() * 3).toFixed(1),
+    opacity: (0.35 + rand() * 0.45).toFixed(2),
+    color: particles.colors[i % particles.colors.length],
+  };
+});
+---
+
+<div class:list={["season-particles", { rise: particles.rise }]} aria-hidden="true">
+  {
+    items.map((p) => (
+      <div
+        class="sp"
+        style={`left:${p.left}%;animation-duration:${p.fall}s;animation-delay:${p.delay}s;opacity:${p.opacity};color:${p.color}`}
+      >
+        <PixelArt grid={grid} palette={SHAPE_PALETTE} style={`width:${p.size}px;animation-duration:${p.sway}s`} />
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .season-particles {
+    position: fixed;
+    inset: 0;
+    z-index: 40; /* por debajo del header (z-50) */
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .sp {
+    position: absolute;
+    top: -5vh;
+    animation: sp-fall linear infinite;
+  }
+  .rise .sp {
+    top: auto;
+    bottom: -5vh;
+    animation-name: sp-rise;
+  }
+  .sp :global(svg) {
+    display: block;
+    animation: sp-sway ease-in-out infinite alternate;
+  }
+  @keyframes sp-fall {
+    to {
+      transform: translateY(112vh);
+    }
+  }
+  @keyframes sp-rise {
+    to {
+      transform: translateY(-112vh);
+    }
+  }
+  @keyframes sp-sway {
+    from {
+      transform: translateX(-14px);
+    }
+    to {
+      transform: translateX(14px);
+    }
+  }
+  /* En móvil, la mitad: menos ruido en pantallas pequeñas. */
+  @media (max-width: 767px) {
+    .sp:nth-child(2n) {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .season-particles {
+      display: none;
+    }
+  }
+</style>

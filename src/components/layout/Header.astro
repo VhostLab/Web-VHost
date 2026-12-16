@@ -4,14 +4,23 @@ import discordIcon from "/src/images/discord-icon.webp";
 import twitterIcon from "/src/images/twitter-icon.webp";
 import emailIcon from "/src/images/email-icon.webp";
 import Icono from "@components/utilidades/Icono.astro";
+import PixelArt from "@components/seasonal/PixelArt.astro";
+import { THEMES, COUPON, ACCESSORIES, getTheme, edgeBg } from "@data/promos";
 
 const currentPath = Astro.url.pathname;
+
+// Temporada: barra con mensaje, adorno en el logo y nieve en el menú.
+const st = THEMES[getTheme()];
+const acc = st.accessory ? ACCESSORIES[st.accessory] : null;
 ---
 
 <header class="sticky top-0 z-50 transition-all duration-300" id="main-header">
-  <div class="bg-primary py-2 transition-all duration-300" id="social-bar">
-    <div class="container mx-auto flex justify-center md:justify-start px-6">
-      <div class="flex space-x-3">
+  <div
+    class="bg-primary py-2 transition-all duration-300"
+    id="social-bar"
+  >
+    <div class="container mx-auto flex items-center justify-center md:justify-start gap-4 md:gap-8 px-6">
+      <div class:list={["space-x-3", st.bar ? "hidden md:flex" : "flex"]}>
         <a
           href="https://discord.vhost.tech"
           class="group"
@@ -38,15 +47,50 @@ const currentPath = Astro.url.pathname;
           />
         </a>
       </div>
+      {st.bar && (
+        <a
+          href="https://billing.vhost.tech"
+          class="group md:pl-8 md:border-l md:border-current/30 text-xs md:text-sm font-poppins font-semibold text-center md:text-left leading-snug"
+        >
+          {st.bar}
+          {COUPON && (
+            <span data-coupon-until={COUPON.until}>
+              {" "}· Cupón <strong>{COUPON.code}</strong>: {COUPON.discount} dto.
+            </span>
+          )}
+          <i class="fas fa-arrow-right text-[10px] ml-1.5 inline-block transition-transform duration-150 group-hover:translate-x-1 group-hover:opacity-70" aria-hidden="true"></i>
+        </a>
+      )}
     </div>
   </div>
 
-  <div class="bg-secondary transition-all duration-300" id="main-nav">
+  <div class="relative bg-secondary transition-all duration-300" id="main-nav">
+    {st.btnStripes && (
+      <div
+        class="absolute inset-x-0 top-0 h-[5px] pointer-events-none z-10"
+        style={`background:${edgeBg(st, "band")}`}
+        aria-hidden="true"
+      ></div>
+    )}
     <div
       class="container mx-auto flex items-center justify-between py-4 px-6 lg:px-12"
     >
-      <a href="/" class="block">
-        <img src={vhostLogo.src} alt="VHost Logo" class="h-14 w-auto" />
+      <a href="/" class="relative block">
+        {st.logos ? (
+          // El SVG de temporada lleva 11px extra arriba para el gorro: mismo tamaño de logo
+          // y mismo alto de header (el gorro ocupa parte del padding superior).
+          <img src={st.logos.header} alt="VHost Logo" class="w-auto h-[67px] -mt-[11px]" />
+        ) : (
+          <img src={vhostLogo.src} alt="VHost Logo" class="h-14 w-auto" />
+        )}
+        {acc && !st.logos && (
+          <PixelArt
+            grid={acc.grid}
+            palette={acc.palette}
+            class="absolute z-20 pointer-events-none drop-shadow-[1px_2px_0_rgba(0,0,0,.3)]"
+            style="left:-12px;top:-20px;width:46px;transform:rotate(-16deg)"
+          />
+        )}
       </a>
 
       <button
