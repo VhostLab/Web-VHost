@@ -6,6 +6,7 @@ updatedDate: 2026-08-26
 author: "Equipo de Vhost"
 game: "Minecraft"
 category: "Instalación"
+cover: "../../images/blog/portadas/como-crear-servidor-minecraft-amigos.webp"
 level: "Principiante"
 summary:
   - "Hay tres caminos: abrir tu mundo a la LAN, contratar Realms o levantar un servidor propio."

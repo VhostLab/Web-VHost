@@ -1,11 +1,12 @@
 ---
-title: "Dale un nombre a tu servidor: subdominio gratis o tu propio dominio"
+title: "Subdominio o dominio propio para tu servidor"
 description: "Cambia la IP con puerto por una dirección con nombre: un subdominio .vhost.tech gratis desde el panel, o tu propio dominio con los registros A y SRV correctos."
 pubDate: 2026-08-26
 updatedDate: 2026-08-26
 author: "Equipo de Vhost"
 game: "Minecraft"
 category: "Panel"
+cover: "../../images/blog/portadas/subdominio-dominio-propio-servidor.webp"
 level: "Intermedio"
 summary:
   - "El panel regala un subdominio .vhost.tech: lo creas en la pestaña Subdomains y funciona al momento, sin tocar DNS."
@@ -114,3 +115,6 @@ La IP y el puerto de tu servidor pueden cambiar si migras de nodo o cambias de
 plan. El subdominio del panel se ajusta solo, pero **si usas tu propio dominio
 tendrás que actualizar los dos registros** con los valores nuevos, que
 encontrarás otra vez en el generador de la pestaña Network.
+
+¿Todavía sin servidor? Mira los planes de
+[hosting de Minecraft](/tienda/minecraft/).

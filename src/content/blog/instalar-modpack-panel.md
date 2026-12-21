@@ -1,11 +1,12 @@
 ---
 title: "Cómo instalar un modpack en tu servidor con un clic"
-description: "La pestaña Modpacks del panel de Vhost instala modpacks de Modrinth y CurseForge sin descargar nada. Qué prepara por ti, qué tienes que hacer tú en el cliente y cuánta RAM vas a necesitar."
+description: "Instala un modpack de Modrinth o CurseForge en tu servidor de Minecraft con un clic desde el panel: qué prepara, qué instala cada jugador y cuánta RAM."
 pubDate: 2026-08-28
 updatedDate: 2026-08-28
 author: "Equipo de Vhost"
 game: "Minecraft"
 category: "Mods y plugins"
+cover: "../../images/blog/portadas/instalar-modpack-panel.webp"
 level: "Principiante"
 summary:
   - "La pestaña Modpacks busca en Modrinth y CurseForge e instala el pack entero, con su cargador y sus mods, sin que descargues nada."
@@ -109,3 +110,6 @@ servidor, no la de cliente—, lo subes por SFTP y ajustas el arranque. Es
 bastante más trabajo, y lo tienes explicado en
 [instalar mods manualmente](/blog/instalar-mods-manualmente-jar/) y en
 [conectarte por SFTP](/blog/conectar-sftp-filezilla-winscp/).
+
+Los modpacks grandes piden mucha RAM: compara los planes de
+[hosting de Minecraft](/tienda/minecraft/) antes de elegir uno.

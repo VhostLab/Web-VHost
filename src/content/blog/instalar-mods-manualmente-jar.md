@@ -1,11 +1,12 @@
 ---
-title: "Cómo instalar mods manualmente subiendo el .jar a tu servidor"
-description: "Instalar mods a mano en tu servidor de Minecraft: dónde va cada .jar, cómo subir la carpeta mods entera desde el navegador y cuándo conviene tirar de SFTP en vez del panel."
+title: "Instalar mods a mano en tu servidor (.jar)"
+description: "Instala mods a mano en tu servidor de Minecraft: dónde va cada .jar, cómo subir la carpeta mods entera desde el navegador y cuándo conviene usar SFTP."
 pubDate: 2026-08-28
 updatedDate: 2026-08-28
 author: "Equipo de Vhost"
 game: "Minecraft"
 category: "Mods y plugins"
+cover: "../../images/blog/portadas/instalar-mods-manualmente-jar.webp"
 level: "Principiante"
 summary:
   - "Los mods van en la carpeta mods de la raíz del servidor, y solo funcionan si tienes Fabric, Forge o NeoForge instalado."
@@ -142,3 +143,6 @@ El borrado del gestor de archivos es inmediato y no hay papelera. Antes de
 reorganizar la carpeta `mods` de un servidor con gente dentro, crea una copia
 desde **Backups**: son dos clics y está explicado en
 [copias de seguridad en el panel](/blog/copias-seguridad-backups-panel/).
+
+¿Todavía sin servidor? Mira los planes de
+[hosting de Minecraft](/tienda/minecraft/).

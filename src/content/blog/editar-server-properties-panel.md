@@ -1,11 +1,12 @@
 ---
-title: "Cómo configurar server.properties desde el panel, sin editar archivos"
-description: "La pestaña Properties del panel de Vhost presenta todo server.properties como un formulario con interruptores y desplegables. Los ajustes que más se tocan y cuáles afectan al rendimiento."
+title: "server.properties de Minecraft: guía de ajustes"
+description: "Configura server.properties de tu servidor de Minecraft desde el panel: dificultad, jugadores, whitelist y los ajustes que más afectan al rendimiento."
 pubDate: 2026-08-28
 updatedDate: 2026-08-28
 author: "Equipo de Vhost"
 game: "Minecraft"
 category: "Configuración"
+cover: "../../images/blog/portadas/editar-server-properties-panel.webp"
 level: "Principiante"
 summary:
   - "La pestaña Properties muestra server.properties como un formulario, con interruptores y desplegables en vez de texto plano."
@@ -107,3 +108,6 @@ Lo tienes en
 [la guía del gestor de archivos](/blog/gestor-archivos-panel-plugins-mods/).
 
 Las dos formas escriben el mismo archivo, así que puedes alternar sin problema.
+
+¿Todavía sin servidor? Mira los planes de
+[hosting de Minecraft](/tienda/minecraft/).

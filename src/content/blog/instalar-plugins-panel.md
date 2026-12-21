@@ -1,11 +1,12 @@
 ---
 title: "Cómo instalar plugins en tu servidor desde el panel"
-description: "La pestaña Plugins del panel de Vhost busca en Modrinth, CurseForge, Spigot y Hangar e instala el plugin en tu servidor sin descargar nada. Requisitos, versión correcta y qué hacer después."
+description: "Instala plugins en tu servidor de Minecraft desde el panel: busca en Modrinth, CurseForge, Spigot y Hangar y elige la versión correcta sin descargar nada."
 pubDate: 2026-08-28
 updatedDate: 2026-08-28
 author: "Equipo de Vhost"
 game: "Minecraft"
 category: "Mods y plugins"
+cover: "../../images/blog/portadas/instalar-plugins-panel.webp"
 level: "Principiante"
 summary:
   - "La pestaña Plugins busca en cuatro sitios a la vez: Modrinth, CurseForge, Spigot y Hangar."
@@ -117,3 +118,6 @@ autores de plugins ni los de mods dan soporte a servidores híbridos.
 
 Está desarrollado en
 [Paper, Spigot, Forge o Fabric: qué software elegir](/blog/paper-spigot-forge-fabric-cual-elegir/).
+
+¿Todavía sin servidor? Mira los planes de
+[hosting de Minecraft](/tienda/minecraft/).

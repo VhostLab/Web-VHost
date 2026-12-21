@@ -1,11 +1,12 @@
 ---
-title: "Cómo subir los TPS y quitar el lag de tu servidor de Minecraft"
+title: "Subir los TPS y quitar el lag en Minecraft"
 description: "Cómo diagnosticar y arreglar el lag de un servidor de Minecraft: qué son los TPS, cómo medirlos con spark y los ajustes que más rendimiento recuperan."
 pubDate: 2026-08-26
 updatedDate: 2026-08-26
 author: "Equipo de Vhost"
 game: "Minecraft"
 category: "Rendimiento"
+cover: "../../images/blog/portadas/subir-tps-quitar-lag-servidor-minecraft.webp"
 level: "Intermedio"
 summary:
   - "20 TPS es lo normal; por debajo, el mundo entero se ralentiza para todos."

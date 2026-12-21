@@ -1,11 +1,12 @@
 ---
-title: "Copias de seguridad en el panel: crear, bloquear y restaurar backups"
+title: "Copias de seguridad del servidor: guía del panel"
 description: "Cómo funcionan las copias de seguridad del panel de Vhost: crear un backup, excluir carpetas, bloquearlo para que nadie lo borre y restaurarlo cuando algo sale mal."
 pubDate: 2026-08-26
 updatedDate: 2026-08-26
 author: "Equipo de Vhost"
 game: "Minecraft"
 category: "Panel"
+cover: "../../images/blog/portadas/copias-seguridad-backups-panel.webp"
 level: "Principiante"
 summary:
   - "Una copia se crea desde la pestaña Backups y guarda el contenido completo del servidor tal y como está en ese momento."
@@ -104,3 +105,6 @@ de [tareas programadas](/blog/tareas-programadas-reinicios-automaticos/).
 Una recomendación: si automatizas las copias, revisa de vez en cuando que
 siguen creándose y que no te has quedado sin espacio. Una copia que falla en
 silencio no es una copia.
+
+¿Todavía sin servidor? Mira los planes de
+[hosting de Minecraft](/tienda/minecraft/).

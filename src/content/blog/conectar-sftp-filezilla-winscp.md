@@ -1,20 +1,21 @@
 ---
-title: "Cómo conectarte por SFTP a tu servidor con FileZilla o WinSCP"
+title: "Conectar por SFTP con FileZilla o WinSCP"
 description: "Conecta por SFTP al servidor de tu panel Vhost con FileZilla o WinSCP: dónde están los datos de acceso, qué puerto usar y por qué falla la mayoría de intentos."
 pubDate: 2026-08-26
-updatedDate: 2026-08-26
+updatedDate: 2026-12-21
 author: "Equipo de Vhost"
 game: "Minecraft"
 category: "Panel"
+cover: "../../images/blog/portadas/conectar-sftp-filezilla-winscp.webp"
 level: "Principiante"
 summary:
   - "Los datos de acceso están en el panel, en el bloque SFTP Details de la pestaña Settings de tu servidor."
-  - "El puerto del SFTP no es el del juego: normalmente es el 2022, y confundirlos es el error más frecuente."
+  - "El puerto del SFTP no es el del juego: es el número que va tras los dos puntos en SFTP Details, y confundirlos es el error más frecuente."
   - "El usuario lleva un sufijo con el ID del servidor y la contraseña es la misma que usas para entrar al panel."
   - "Usa SFTP para modpacks, mundos y cargas grandes; para un plugin suelto o un retoque en un .yml, el gestor web es más rápido."
 faqs:
   - question: "¿Qué puerto tengo que usar para el SFTP?"
-    answer: "El que aparece en el bloque SFTP Details de tu panel, que suele ser el 2022. No es el puerto con el que tus jugadores entran al servidor: ese es el del juego y por ahí el SFTP no responde. Confundir los dos es la causa número uno de los errores de conexión."
+    answer: "El que aparece tras los dos puntos en el bloque SFTP Details del panel, por ejemplo 2102 en sftp://lgr-02.vhost.tech:2102. Depende del nodo, así que cópialo de ahí. No es el puerto del juego: por ese el SFTP no responde."
   - question: "¿Cuál es la contraseña del SFTP?"
     answer: "La misma con la que entras al panel; no hay una contraseña aparte. Por eso, si cambias la del panel, tu cliente de SFTP dejará de conectar hasta que actualices la guardada."
   - question: "¿Por qué me rechaza el usuario si lo estoy escribiendo bien?"
@@ -26,8 +27,8 @@ faqs:
 ---
 
 Los datos para conectarte por SFTP están en el panel, en el bloque
-**SFTP Details** de tu servidor. Son tres: la dirección con su puerto (**2022**,
-no el del juego), un usuario con la forma `usuario.IDdelservidor` y, como
+**SFTP Details** de tu servidor. Son tres: la dirección con su puerto (**el
+que va tras los dos puntos**, no el del juego), un usuario con la forma `usuario.IDdelservidor` y, como
 contraseña, **la misma que usas para entrar al panel**. Con eso, FileZilla o
 WinSCP se conectan en menos de un minuto.
 
@@ -40,11 +41,11 @@ izquierda. El primer bloque de esa página es **SFTP Details**:
 
 De ese bloque salen los dos datos que hay que copiar al cliente:
 
-![Bloque SFTP Details con el campo Server Address, el campo Username y el botón Launch SFTP](../../images/blog/panel/sftp-datos-acceso.webp)
+![Bloque SFTP Details con el campo Server Address, el campo Username y el botón Launch SFTP](../../images/blog/panel/sftp-datos-nodo.webp)
 
 | Campo | Ejemplo | Qué es |
 | --- | --- | --- |
-| Server Address | `sftp://n1.vhost.tech:2022` | El nodo donde vive tu servidor y el puerto del SFTP |
+| Server Address | `sftp://lgr-02.vhost.tech:2102` | El nodo donde vive tu servidor y el puerto del SFTP |
 | Username | `tuusuario.a1b2c3d4` | Tu usuario del panel, un punto y el ID del servidor |
 | Contraseña | — | La misma del panel, no se muestra |
 
@@ -70,7 +71,8 @@ Es gratuito y funciona en Windows, macOS y Linux.
 1. Abre **Archivo → Gestor de sitios** y pulsa **Nuevo sitio**.
 2. En **Protocolo**, elige `SFTP - SSH File Transfer Protocol`.
 3. En **Servidor**, escribe el host sin el `sftp://` (por ejemplo
-   `n1.vhost.tech`). En **Puerto**, `2022`.
+   `lgr-02.vhost.tech`). En **Puerto**, el número que va tras los dos
+   puntos (`2102` en el ejemplo).
 4. **Modo de acceso**: `Normal`.
 5. Rellena **Usuario** y **Contraseña** con los datos del panel.
 6. Pulsa **Conectar**. La primera vez FileZilla te enseñará la huella de la
@@ -83,7 +85,8 @@ También es gratuito, pero **solo existe para Windows**: si vas con macOS o
 Linux, quédate con FileZilla.
 
 1. En la ventana de **Nueva sesión**, elige **Protocolo de archivo: SFTP**.
-2. **Nombre del servidor**: el host del panel. **Número de puerto**: `2022`.
+2. **Nombre del servidor**: el host del panel. **Número de puerto**: el del panel
+   (`2102` en el ejemplo).
 3. Rellena **Usuario** y **Contraseña**.
 4. Pulsa **Guardar** para dejarlo memorizado y luego **Conectar**. Acepta la
    huella de la clave la primera vez.
@@ -122,7 +125,7 @@ abre el panel: llegas antes.
 
 | Síntoma | Causa | Solución |
 | --- | --- | --- |
-| `Connection refused` | Estás usando el puerto del juego | Usa el del bloque SFTP Details (2022) |
+| `Connection refused` | Estás usando el puerto del juego | Usa el que va tras los dos puntos en SFTP Details |
 | Usuario o contraseña incorrectos | Falta el `.IDdelservidor` en el usuario | Copia el usuario tal cual del panel |
 | El cliente no llega a conectar | Está configurado como FTP o FTPS | Cambia el protocolo a SFTP |
 | Funcionaba y ha dejado de hacerlo | Cambiaste la contraseña del panel | Actualiza la contraseña guardada en el cliente |
@@ -151,3 +154,6 @@ Con el servidor encendido esos archivos están en uso, y reemplazarlos a medio
 camino es la forma más rápida de corromper un mundo. Y si vas a hacer un cambio
 serio, haz antes una copia de seguridad: se crea en dos clics desde la pestaña
 **Backups**.
+
+¿Todavía sin servidor? Mira los planes de
+[hosting de Minecraft](/tienda/minecraft/).
