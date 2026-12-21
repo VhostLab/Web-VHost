@@ -545,24 +545,83 @@ const paginasInicio = Math.ceil(restantes / POR_PAGINA);
     return enPagina;
   }
 
-  function irAPagina(numero) {
+  // Cambia la altura de la rejilla de golpe a suave, para que lo que hay
+  // debajo (banner, footer) no pegue un tirón cuando la página nueva tiene
+  // más o menos filas.
+  function animarAltura(desde) {
+    const hasta = rejilla.getBoundingClientRect().height;
+    if (Math.abs(hasta - desde) < 1) return;
+    rejilla.style.overflow = "clip";
+    rejilla.style.setProperty("overflow-clip-margin", "24px");
+    const anim = rejilla.animate(
+      [{ height: desde + "px" }, { height: hasta + "px" }],
+      { duration: 480, easing: "cubic-bezier(.22,1,.36,1)" }
+    );
+    anim.onfinish = anim.oncancel = () => {
+      rejilla.style.overflow = "";
+      rejilla.style.removeProperty("overflow-clip-margin");
+    };
+  }
+
+  // Cada clic invalida la transición anterior si aún no había terminado.
+  let turno = 0;
+
+  async function irAPagina(numero) {
+    const mio = ++turno;
     estado.pagina = numero;
-    const enPagina = aplicar();
     // Si el título de la lista quedó por encima de la pantalla, se vuelve a
     // él para empezar a leer la página nueva desde arriba.
-    if (titulo.getBoundingClientRect().top < 0) {
-      titulo.scrollIntoView({ behavior: sinMovimiento ? "auto" : "smooth", block: "start" });
+    const subir = titulo.getBoundingClientRect().top < 0;
+
+    if (sinMovimiento) {
+      aplicar();
+      if (subir) titulo.scrollIntoView({ block: "start" });
+      return;
     }
-    if (sinMovimiento) return;
-    enPagina.forEach((tarjeta, i) =>
-      tarjeta.animate(
-        [
-          { opacity: 0, translate: "0 14px" },
-          { opacity: 1, translate: "0 0" },
-        ],
-        { duration: 380, delay: Math.min(i, 8) * 45, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" }
+
+    // 1. Las tarjetas actuales se desvanecen en su sitio mientras sube el
+    //    scroll. Nada cambia de tamaño todavía, así que nada salta.
+    if (subir) titulo.scrollIntoView({ behavior: "smooth", block: "start" });
+    const salen = tarjetas.filter((t) => !t.classList.contains("hidden"));
+    await Promise.all(
+      salen.map((t) =>
+        t
+          .animate([{ opacity: getComputedStyle(t).opacity }, { opacity: 0 }], {
+            duration: 170,
+            easing: "ease-out",
+            fill: "forwards",
+          })
+          .finished.catch(() => {})
       )
     );
+    if (mio !== turno) return;
+
+    // 2. Cambio de página: la altura pasa suave a la nueva y las tarjetas
+    //    nuevas entran escalonadas.
+    const altura0 = rejilla.getBoundingClientRect().height;
+    rejilla.getAnimations().forEach((anim) => anim.cancel());
+    const enPagina = aplicar();
+    for (const t of salen) t.getAnimations().forEach((anim) => anim.cancel());
+    animarAltura(altura0);
+    enPagina.forEach((t, i) => {
+      // La animación de aparecer al hacer scroll (scroll-reveal.js) ya no
+      // debe dispararse sobre estas: la entrada la hace la paginación.
+      t.classList.remove("rv-pending");
+      t.dataset.revealed = "1";
+      t.getAnimations().forEach((anim) => anim.cancel());
+      t.animate(
+        [
+          { opacity: 0, translate: "0 16px" },
+          { opacity: 1, translate: "0 0" },
+        ],
+        {
+          duration: 420,
+          delay: Math.min(i, 8) * 45,
+          easing: "cubic-bezier(.22,1,.36,1)",
+          fill: "backwards",
+        }
+      );
+    });
   }
 
   paginacion.addEventListener("click", (evento) => {
