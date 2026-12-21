@@ -13,7 +13,7 @@
 - [Hosting de GTA 5 / FiveM](https://vhost.tech/tienda/gta5/): servidores optimizados para FiveM y RageMP, desde 19,99 €/mes.
 - [Hosting de Hytale](https://vhost.tech/tienda/hytale/): reserva de servidores sobre Ryzen 5 9600X, desde 0,75 €/mes.
 - [Hosting de TeamSpeak 3](https://vhost.tech/tienda/teamspeak3/): servidor de voz con 32 slots, audio HD y panel web por 0,99 €/mes.
-- [Tienda completa](https://vhost.tech/tienda/tienda/): todos los juegos con planes propios, por gama y precio.
+- [Juegos](https://vhost.tech/juegos/): catálogo de juegos, los que tienen planes propios y los que se montan bajo pedido.
 - [Juegos compatibles](https://vhost.tech/juegos/): catálogo completo de juegos alojables (todo lo compatible con el panel Pterodactyl).
 
 ## Herramientas gratuitas

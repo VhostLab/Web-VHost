@@ -162,7 +162,7 @@ Card reutilizable para mostrar productos:
 
 ### Principales
 - **/** - Página de inicio con hero, características, stats, comparación de precios
-- **/tienda/tienda** - Catálogo de juegos disponibles
+- **/juegos** - Catálogo de juegos (con planes y bajo pedido)
 - **/partners** - Programa de partners y colaboradores
 - **/soporte** - Contacto y soporte
 - **/status** - Estado de servidores en tiempo real

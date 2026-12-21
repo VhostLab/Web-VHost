@@ -79,6 +79,10 @@ function rehypeEnlacesExternos() {
 // https://astro.build/config
 export default defineConfig({
   site: 'https://vhost.tech',
+  // La antigua página de tienda se eliminó: su catálogo es ahora /juegos.
+  redirects: {
+    '/tienda/tienda': '/juegos',
+  },
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/404/'),
