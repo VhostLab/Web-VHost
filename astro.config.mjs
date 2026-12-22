@@ -2,6 +2,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { unified } from '@astrojs/markdown-remark';
 
 /**
  * Fecha de última revisión de cada guía, por slug (el nombre del archivo, que
@@ -97,7 +98,9 @@ export default defineConfig({
   ],
 
   markdown: {
-    rehypePlugins: [rehypeTablasConScroll, rehypeEnlacesExternos],
+    processor: unified({
+      rehypePlugins: [rehypeTablasConScroll, rehypeEnlacesExternos],
+    }),
   },
 
   // Optimizaciones de build
@@ -128,7 +131,6 @@ export default defineConfig({
   vite: {
     build: {
       cssMinify: true,
-      minify: 'esbuild',
     },
   },
 });
