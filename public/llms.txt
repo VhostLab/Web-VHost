@@ -54,6 +54,7 @@ Funcionan enteras en el navegador: los archivos no se suben a ningún servidor.
 - [Cómo subir los TPS y quitar el lag](https://vhost.tech/blog/subir-tps-quitar-lag-servidor-minecraft/): medir con spark y los ajustes que más rendimiento recuperan.
 - [Comandos de consola en Minecraft](https://vhost.tech/blog/comandos-consola-servidor-minecraft/): dar OP, modo de juego, moderación y guardado desde la pestaña Console, sin barra.
 - [Whitelist: cómo hacer privado tu servidor](https://vhost.tech/blog/whitelist-servidor-minecraft/): comandos whitelist, la pestaña Players y enforce-whitelist.
+- [Base de datos MySQL para tu servidor](https://vhost.tech/blog/base-datos-mysql-servidor-minecraft/): crear la base en la pestaña Databases, datos de conexión y JDBC, y conectar LuckPerms o CoreProtect.
 - [Dar acceso al panel a un amigo con subusuarios](https://vhost.tech/blog/subusuarios-dar-acceso-panel/): permisos por grupos, presets y fecha de caducidad del acceso.
 - [MOTD con colores](https://vhost.tech/blog/motd-servidor-minecraft-colores/): editor de la pestaña MOTD, tabla de códigos & y por qué el estilo va después del color.
 - [Icono del servidor](https://vhost.tech/blog/icono-servidor-minecraft/): cualquier imagen convertida a server-icon.png de 64×64 desde la pestaña Icon.

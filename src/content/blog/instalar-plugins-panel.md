@@ -2,7 +2,7 @@
 title: "Cómo instalar plugins en tu servidor desde el panel"
 description: "Instala plugins en tu servidor de Minecraft desde el panel: busca en Modrinth, CurseForge, Spigot y Hangar y elige la versión correcta sin descargar nada."
 pubDate: 2026-08-28
-updatedDate: 2026-08-28
+updatedDate: 2026-12-22
 author: "Equipo de Vhost"
 game: "Minecraft"
 category: "Mods y plugins"
@@ -26,13 +26,15 @@ faqs:
     answer: "En la carpeta plugins, dentro de una subcarpeta con el nombre del plugin, que se crea sola en el primer arranque. Dentro suele haber un config.yml que puedes editar desde el gestor de archivos del panel."
 ---
 
+Para instalar plugins en tu servidor de Minecraft en Vhost, abre la pestaña
+**Plugins** del panel (grupo *Content* del menú lateral), busca el plugin,
+pulsa **Select version** y reinicia. El buscador mira a la vez en Modrinth,
+CurseForge, Spigot y Hangar, así que no tienes que descargar ni subir nada.
+
 Los plugins añaden funciones al servidor sin que tus jugadores tengan que
 instalar nada: entran con su Minecraft de siempre. Es la diferencia clave con
-los mods, y la razón por la que la mayoría de servidores con amigos acaban
-usándolos.
-
-El panel los instala desde la pestaña **Plugins**, en el grupo *Content* del
-menú lateral.
+los mods, y la razón por la que son la opción práctica para un servidor con
+amigos.
 
 ## Antes: tu servidor tiene que ser de plugins
 
