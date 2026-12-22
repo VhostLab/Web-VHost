@@ -6,6 +6,7 @@ updatedDate: 2026-08-28
 author: "Equipo de Vhost"
 game: "Minecraft"
 category: "Panel"
+cover: "../../images/blog/portadas/instalar-mapa-mundo-panel.webp"
 level: "Principiante"
 summary:
   - "La pestaña Worlds instala mapas en el servidor sin que descargues nada: OneBlock, mapas de aventura, parkour y skyblock."
@@ -103,3 +104,6 @@ no tiene papelera:
 
 Y si andas justo de disco, acuérdate de que los mundos viejos siguen ocupando
 sitio aunque no se usen.
+
+Si necesitas más espacio para mundos grandes, compara el disco de cada plan
+de [hosting de Minecraft](/tienda/minecraft/).

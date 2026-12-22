@@ -18,12 +18,11 @@ const {
   ctaHref = "#planes",
 } = Astro.props as Props;
 
-// Breadcrumb automático: Inicio → Tienda → página actual
-const esCatalogo = titulo === "Tienda";
+// Breadcrumb automático: Inicio → Juegos → página actual
 const breadcrumb = [
   { name: "Inicio", href: "/" },
-  { name: "Tienda", href: "/tienda/tienda" },
-  ...(esCatalogo ? [] : [{ name: titulo, href: "" }]),
+  { name: "Juegos", href: "/juegos" },
+  { name: titulo, href: "" },
 ];
 
 const chips = [

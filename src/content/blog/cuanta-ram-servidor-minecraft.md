@@ -6,6 +6,7 @@ updatedDate: 2026-07-14
 author: "Equipo de Vhost"
 game: "Minecraft"
 category: "Rendimiento"
+cover: "../../images/blog/portadas/cuanta-ram-servidor-minecraft.webp"
 level: "Principiante"
 summary:
   - "Entre 2 GB (vanilla, 1-4 jugadores) y 16 GB o más (modpacks grandes o más de 15 jugadores)."

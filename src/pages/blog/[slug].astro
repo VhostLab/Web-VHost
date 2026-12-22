@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from "astro:content";
+import { getImage } from "astro:assets";
 import MainLayout from "@layouts/MainLayout.astro";
 import "@/styles/global.css";
 import { articleSchema, breadcrumbSchema, faqSchema } from "@data/seo";
@@ -10,6 +11,7 @@ import FaqGuia from "@components/blog/FaqGuia.astro";
 import FichaAutor from "@components/blog/FichaAutor.astro";
 import IndiceGuia from "@components/blog/IndiceGuia.astro";
 import TarjetaGuia from "@components/blog/TarjetaGuia.astro";
+import PortadaGuia from "@components/blog/PortadaGuia.astro";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog", ({ data }) => !data.draft);
@@ -41,6 +43,12 @@ const schemas: object[] = [
 if (post.data.faqs.length > 0) {
   schemas.push(faqSchema(post.data.faqs));
 }
+
+// Si la guía tiene portada propia, también es la imagen al compartirla
+// (redes, Discord, WhatsApp). En JPG, que es lo que leen todas.
+const imagenCompartir = post.data.cover
+  ? (await getImage({ src: post.data.cover, width: 1200, format: "jpg" })).src
+  : undefined;
 
 const actualizado = longDate(post.data.updatedDate);
 const minutos = readingMinutes(post.body ?? "");
@@ -78,6 +86,7 @@ const relacionadas = (await getCollection("blog", ({ data }) => !data.draft))
   title={post.data.title}
   description={post.data.description}
   ogType="article"
+  image={imagenCompartir}
   schemas={schemas}
 >
   <div class="bg-[#0b0b0b] text-[#f3f1ef]">
@@ -95,7 +104,7 @@ const relacionadas = (await getCollection("blog", ({ data }) => !data.draft))
       </nav>
 
       <!-- Cabecera -->
-      <header class="max-w-[52rem] border-b border-[#1c1c1c] pb-10 pt-6">
+      <header class="max-w-[52rem] pb-9 pt-6">
         <div class="mb-5 flex flex-wrap items-center gap-2.5">
           <span
             class="rounded-[5px] border border-secondary/40 bg-secondary/10 px-2.5 py-[5px] font-karla text-[11px] font-bold uppercase tracking-[0.14em] text-secondary"
@@ -139,6 +148,19 @@ const relacionadas = (await getCollection("blog", ({ data }) => !data.draft))
           <span>{minutos} min de lectura</span>
         </div>
       </header>
+
+      <!-- Portada: la imagen de la guía o, si no tiene, la generada -->
+      <div class="overflow-hidden rounded-2xl border border-[#1f1f1f]">
+        <PortadaGuia
+          titulo={post.data.title}
+          juego={post.data.game}
+          tema={post.data.category}
+          minutos={minutos}
+          imagen={post.data.cover}
+          tamano="cabecera"
+          prioritaria
+        />
+      </div>
 
       <!-- Cuerpo + columna lateral -->
       <div
@@ -200,6 +222,8 @@ const relacionadas = (await getCollection("blog", ({ data }) => !data.draft))
                   juego={otra.data.game}
                   tema={otra.data.category}
                   actualizado={shortDate(otra.data.updatedDate)}
+                  minutos={readingMinutes(otra.body ?? "")}
+                  imagen={otra.data.cover}
                 />
               ))}
             </div>

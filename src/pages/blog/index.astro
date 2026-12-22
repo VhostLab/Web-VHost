@@ -19,7 +19,7 @@ const entradas = posts.map((post) => ({
   description: post.data.description,
   game: post.data.game,
   category: post.data.category,
-  author: post.data.author,
+  imagen: post.data.cover,
   updated: shortDate(post.data.updatedDate),
   minutos: readingMinutes(post.body ?? ""),
 }));
@@ -43,14 +43,15 @@ const temas = recuento("category");
 // otro juego, sin tocar esta plantilla.
 const variosJuegos = juegos.length > 1;
 
-// Las tres más recientes van al bloque destacado. Se sacan de la cuadrícula
-// para no repetirlas, pero solo si queda material suficiente debajo.
-const NUM_DESTACADAS = entradas.length >= 4 ? 3 : 0;
+// La más reciente va al bloque destacado. Se saca de la cuadrícula para no
+// repetirla, pero solo si queda material suficiente debajo.
+const NUM_DESTACADAS = entradas.length >= 4 ? 1 : 0;
 const POR_PAGINA = 9;
 
 const destacadas = entradas.slice(0, NUM_DESTACADAS);
 const restantes = entradas.length - NUM_DESTACADAS;
 const visiblesInicio = Math.min(restantes, POR_PAGINA);
+const paginasInicio = Math.ceil(restantes / POR_PAGINA);
 ---
 
 <MainLayout
@@ -169,62 +170,45 @@ const visiblesInicio = Math.min(restantes, POR_PAGINA);
       </div>
     </section>
 
-    <!-- Destacadas -->
+    <!-- Destacada -->
     {
-      destacadas.length === 3 && (
+      destacadas.length > 0 && (
         <section
           id="destacadas"
           class="mx-auto max-w-[1180px] px-6 py-10 md:px-10"
         >
-          <div class="grid gap-5 lg:grid-cols-[1.55fr_1fr]">
-            <TarjetaDestacada
-              variante="principal"
-              url={destacadas[0].url}
-              titulo={destacadas[0].title}
-              descripcion={destacadas[0].description}
-              juego={destacadas[0].game}
-              tema={destacadas[0].category}
-              actualizado={destacadas[0].updated}
-              minutos={destacadas[0].minutos}
-              autor={destacadas[0].author}
-            />
-            <div class="grid gap-5 lg:grid-rows-2">
-              {destacadas.slice(1).map((entrada) => (
-                <TarjetaDestacada
-                  url={entrada.url}
-                  titulo={entrada.title}
-                  descripcion={entrada.description}
-                  juego={entrada.game}
-                  tema={entrada.category}
-                  actualizado={entrada.updated}
-                  minutos={entrada.minutos}
-                />
-              ))}
-            </div>
-          </div>
+          <TarjetaDestacada
+            url={destacadas[0].url}
+            titulo={destacadas[0].title}
+            descripcion={destacadas[0].description}
+            juego={destacadas[0].game}
+            tema={destacadas[0].category}
+            actualizado={destacadas[0].updated}
+            minutos={destacadas[0].minutos}
+            imagen={destacadas[0].imagen}
+          />
         </section>
       )
     }
-
 
     <!-- Listado -->
     <section class="mx-auto max-w-[1180px] px-6 pt-4 md:px-10">
       <div class="mb-6 flex items-baseline justify-between gap-4">
         <h2
           id="titulo-resultados"
-          class="font-poppins text-[22px] font-semibold tracking-[-0.01em]"
+          class="scroll-mt-28 font-poppins text-[22px] font-semibold tracking-[-0.01em]"
         >
-          {NUM_DESTACADAS > 0 ? "Más guías" : "Últimas guías"}
+          Últimas guías
         </h2>
         <span
           id="contador-resultados"
           class="font-karla text-[13px] text-[#6f6f6f]"
         >
-          {visiblesInicio > 0 ? `${visiblesInicio} de ${restantes}` : ""}
+          {visiblesInicio > 0 ? `1–${visiblesInicio} de ${restantes}` : ""}
         </span>
       </div>
 
-      <div id="rejilla-guias" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div id="rejilla-guias" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {
           entradas.map((entrada, indice) => (
             <TarjetaGuia
@@ -233,7 +217,7 @@ const visiblesInicio = Math.min(restantes, POR_PAGINA);
               descripcion={entrada.description}
               juego={entrada.game}
               tema={entrada.category}
-              autor={entrada.author}
+              imagen={entrada.imagen}
               actualizado={entrada.updated}
               minutos={entrada.minutos}
               busqueda={`${entrada.title} ${entrada.description} ${entrada.game} ${entrada.category}`}
@@ -264,18 +248,33 @@ const visiblesInicio = Math.min(restantes, POR_PAGINA);
         </button>
       </div>
 
-      <div class="mt-9 flex justify-center">
-        <button
-          type="button"
-          id="cargar-mas"
-          class:list={[
-            "rounded-[10px] border border-[#2a2a2a] px-6 py-3 font-inter text-sm font-medium text-[#f3f1ef] transition-colors hover:border-secondary hover:text-secondary",
-            { hidden: restantes <= POR_PAGINA },
-          ]}
-        >
-          Cargar más guías
+      <!-- Paginación: la pinta el script según los filtros activos; esta
+           primera versión evita el salto mientras carga. -->
+      <nav
+        id="paginacion"
+        aria-label="Paginación de guías"
+        class:list={["mt-10 flex flex-wrap items-center justify-center gap-2", { hidden: paginasInicio <= 1 }]}
+      >
+        <button type="button" class="pag pag-flecha" data-pagina="0" disabled aria-label="Página anterior">
+          <i class="fas fa-chevron-left" aria-hidden="true"></i>
         </button>
-      </div>
+        {
+          Array.from({ length: paginasInicio }, (_, i) => (
+            <button
+              type="button"
+              class="pag"
+              data-pagina={i + 1}
+              aria-current={i === 0 ? "page" : undefined}
+              aria-label={`Página ${i + 1}`}
+            >
+              {i + 1}
+            </button>
+          ))
+        }
+        <button type="button" class="pag pag-flecha" data-pagina="2" disabled={paginasInicio <= 1} aria-label="Página siguiente">
+          <i class="fas fa-chevron-right" aria-hidden="true"></i>
+        </button>
+      </nav>
     </section>
 
     <!-- Hubs por juego: se pintan solos cuando haya un segundo juego -->
@@ -390,6 +389,52 @@ const visiblesInicio = Math.min(restantes, POR_PAGINA);
     border-color: #3a3a3a;
     color: #f3f1ef;
   }
+  /* Los botones los vuelve a pintar el script con innerHTML y no llevan el
+     atributo de ámbito de Astro: por eso van con :global dentro del nav. */
+  #paginacion :global(.pag) {
+    display: inline-grid;
+    place-items: center;
+    min-width: 42px;
+    height: 42px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid #242424;
+    background: #111111;
+    color: #b8b8b8;
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      border-color 0.15s,
+      background-color 0.15s,
+      color 0.15s;
+  }
+  #paginacion :global(.pag:hover:not(:disabled):not([aria-current])) {
+    border-color: #fc7c04;
+    color: #fc7c04;
+  }
+  #paginacion :global(.pag[aria-current="page"]) {
+    border-color: #fc7c04;
+    background: #fc7c04;
+    color: #0b0b0b;
+    font-weight: 700;
+    cursor: default;
+  }
+  #paginacion :global(.pag:disabled) {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+  #paginacion :global(.pag-flecha) {
+    font-size: 12px;
+  }
+  #paginacion :global(.pag-puntos) {
+    min-width: 24px;
+    text-align: center;
+    color: #6f6f6f;
+    font-family: Inter, sans-serif;
+  }
+
   .chip-tema[aria-pressed="true"] {
     border-color: #fc7c04;
     background: rgba(252, 124, 4, 0.12);
@@ -398,14 +443,14 @@ const visiblesInicio = Math.min(restantes, POR_PAGINA);
   }
 </style>
 
-<script define:vars={{ POR_PAGINA, NUM_DESTACADAS }}>
+<script define:vars={{ POR_PAGINA }}>
   const tarjetas = Array.from(document.querySelectorAll("[data-entrada]"));
   const chips = Array.from(document.querySelectorAll("[data-filtro]"));
   const buscador = document.getElementById("buscador-guias");
   const bloqueDestacadas = document.getElementById("destacadas");
   const sinResultados = document.getElementById("sin-resultados");
   const rejilla = document.getElementById("rejilla-guias");
-  const botonMas = document.getElementById("cargar-mas");
+  const paginacion = document.getElementById("paginacion");
   const titulo = document.getElementById("titulo-resultados");
   const contador = document.getElementById("contador-resultados");
 
@@ -417,16 +462,56 @@ const visiblesInicio = Math.min(restantes, POR_PAGINA);
     texto: "",
     juego: "Todos",
     tema: "Todos",
-    visibles: POR_PAGINA,
+    pagina: Math.max(1, Number(new URLSearchParams(location.search).get("pagina")) || 1),
   };
+
+  const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Números a enseñar: todas si son pocas; si no, la primera, la última y
+  // las vecinas de la actual, con "…" en los huecos.
+  function numerosPagina(actual, total) {
+    if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+    const lista = [1];
+    const desde = Math.max(2, actual - 1);
+    const hasta = Math.min(total - 1, actual + 1);
+    if (desde > 2) lista.push("…");
+    for (let n = desde; n <= hasta; n++) lista.push(n);
+    if (hasta < total - 1) lista.push("…");
+    lista.push(total);
+    return lista;
+  }
+
+  function pintarPaginacion(total) {
+    paginacion.classList.toggle("hidden", total <= 1);
+    if (total <= 1) return;
+    const actual = estado.pagina;
+    const flecha = (destino, icono, etiqueta, desactivada) =>
+      `<button type="button" class="pag pag-flecha" data-pagina="${destino}" aria-label="${etiqueta}"${desactivada ? " disabled" : ""}><i class="fas ${icono}" aria-hidden="true"></i></button>`;
+    paginacion.innerHTML =
+      flecha(actual - 1, "fa-chevron-left", "Página anterior", actual === 1) +
+      numerosPagina(actual, total)
+        .map((n) =>
+          n === "…"
+            ? `<span class="pag-puntos" aria-hidden="true">…</span>`
+            : `<button type="button" class="pag" data-pagina="${n}" aria-label="Página ${n}"${n === actual ? ' aria-current="page"' : ""}>${n}</button>`
+        )
+        .join("") +
+      flecha(actual + 1, "fa-chevron-right", "Página siguiente", actual === total);
+  }
+
+  function guardarEnUrl() {
+    const url = new URL(location.href);
+    if (estado.pagina > 1) url.searchParams.set("pagina", String(estado.pagina));
+    else url.searchParams.delete("pagina");
+    history.replaceState(null, "", url);
+  }
 
   function aplicar() {
     const busqueda = normaliza(estado.texto.trim());
     const filtrando =
       busqueda !== "" || estado.juego !== "Todos" || estado.tema !== "Todos";
 
-    let coincidencias = 0;
-    let mostradas = 0;
+    const elegibles = [];
 
     for (const tarjeta of tarjetas) {
       const coincide =
@@ -437,29 +522,113 @@ const visiblesInicio = Math.min(restantes, POR_PAGINA);
       const elegible =
         coincide && (filtrando || tarjeta.dataset.destacada !== "1");
 
-      if (!elegible) {
-        tarjeta.classList.add("hidden");
-        continue;
-      }
-      coincidencias += 1;
-      const visible = coincidencias <= estado.visibles;
-      tarjeta.classList.toggle("hidden", !visible);
-      if (visible) mostradas += 1;
+      tarjeta.classList.add("hidden");
+      if (elegible) elegibles.push(tarjeta);
     }
+
+    const coincidencias = elegibles.length;
+    const totalPaginas = Math.max(1, Math.ceil(coincidencias / POR_PAGINA));
+    estado.pagina = Math.min(estado.pagina, totalPaginas);
+    const desde = (estado.pagina - 1) * POR_PAGINA;
+    const enPagina = elegibles.slice(desde, desde + POR_PAGINA);
+    for (const tarjeta of enPagina) tarjeta.classList.remove("hidden");
 
     bloqueDestacadas?.classList.toggle("hidden", filtrando);
     rejilla.classList.toggle("hidden", coincidencias === 0);
     sinResultados.classList.toggle("hidden", coincidencias !== 0);
-    botonMas.classList.toggle("hidden", mostradas >= coincidencias);
-    titulo.textContent = filtrando
-      ? "Resultados"
-      : NUM_DESTACADAS > 0
-        ? "Más guías"
-        : "Últimas guías";
+    pintarPaginacion(totalPaginas);
+    guardarEnUrl();
+    titulo.textContent = filtrando ? "Resultados" : "Últimas guías";
     contador.textContent = coincidencias
-      ? mostradas + " de " + coincidencias
+      ? desde + 1 + "–" + (desde + enPagina.length) + " de " + coincidencias
       : "";
+    return enPagina;
   }
+
+  // Cambia la altura de la rejilla de golpe a suave, para que lo que hay
+  // debajo (banner, footer) no pegue un tirón cuando la página nueva tiene
+  // más o menos filas.
+  function animarAltura(desde) {
+    const hasta = rejilla.getBoundingClientRect().height;
+    if (Math.abs(hasta - desde) < 1) return;
+    rejilla.style.overflow = "clip";
+    rejilla.style.setProperty("overflow-clip-margin", "24px");
+    const anim = rejilla.animate(
+      [{ height: desde + "px" }, { height: hasta + "px" }],
+      { duration: 480, easing: "cubic-bezier(.22,1,.36,1)" }
+    );
+    anim.onfinish = anim.oncancel = () => {
+      rejilla.style.overflow = "";
+      rejilla.style.removeProperty("overflow-clip-margin");
+    };
+  }
+
+  // Cada clic invalida la transición anterior si aún no había terminado.
+  let turno = 0;
+
+  async function irAPagina(numero) {
+    const mio = ++turno;
+    estado.pagina = numero;
+    // Si el título de la lista quedó por encima de la pantalla, se vuelve a
+    // él para empezar a leer la página nueva desde arriba.
+    const subir = titulo.getBoundingClientRect().top < 0;
+
+    if (sinMovimiento) {
+      aplicar();
+      if (subir) titulo.scrollIntoView({ block: "start" });
+      return;
+    }
+
+    // 1. Las tarjetas actuales se desvanecen en su sitio mientras sube el
+    //    scroll. Nada cambia de tamaño todavía, así que nada salta.
+    if (subir) titulo.scrollIntoView({ behavior: "smooth", block: "start" });
+    const salen = tarjetas.filter((t) => !t.classList.contains("hidden"));
+    await Promise.all(
+      salen.map((t) =>
+        t
+          .animate([{ opacity: getComputedStyle(t).opacity }, { opacity: 0 }], {
+            duration: 170,
+            easing: "ease-out",
+            fill: "forwards",
+          })
+          .finished.catch(() => {})
+      )
+    );
+    if (mio !== turno) return;
+
+    // 2. Cambio de página: la altura pasa suave a la nueva y las tarjetas
+    //    nuevas entran escalonadas.
+    const altura0 = rejilla.getBoundingClientRect().height;
+    rejilla.getAnimations().forEach((anim) => anim.cancel());
+    const enPagina = aplicar();
+    for (const t of salen) t.getAnimations().forEach((anim) => anim.cancel());
+    animarAltura(altura0);
+    enPagina.forEach((t, i) => {
+      // La animación de aparecer al hacer scroll (scroll-reveal.js) ya no
+      // debe dispararse sobre estas: la entrada la hace la paginación.
+      t.classList.remove("rv-pending");
+      t.dataset.revealed = "1";
+      t.getAnimations().forEach((anim) => anim.cancel());
+      t.animate(
+        [
+          { opacity: 0, translate: "0 16px" },
+          { opacity: 1, translate: "0 0" },
+        ],
+        {
+          duration: 420,
+          delay: Math.min(i, 8) * 45,
+          easing: "cubic-bezier(.22,1,.36,1)",
+          fill: "backwards",
+        }
+      );
+    });
+  }
+
+  paginacion.addEventListener("click", (evento) => {
+    const boton = evento.target.closest("button[data-pagina]");
+    if (!boton || boton.disabled || boton.hasAttribute("aria-current")) return;
+    irAPagina(Number(boton.dataset.pagina));
+  });
 
   function marcarChips() {
     for (const chip of chips) {
@@ -473,7 +642,7 @@ const visiblesInicio = Math.min(restantes, POR_PAGINA);
     chip.addEventListener("click", () => {
       const clave = chip.dataset.filtro === "juego" ? "juego" : "tema";
       estado[clave] = chip.dataset.valor;
-      estado.visibles = POR_PAGINA;
+      estado.pagina = 1;
       marcarChips();
       aplicar();
     });
@@ -481,14 +650,10 @@ const visiblesInicio = Math.min(restantes, POR_PAGINA);
 
   buscador?.addEventListener("input", (evento) => {
     estado.texto = evento.target.value;
-    estado.visibles = POR_PAGINA;
+    estado.pagina = 1;
     aplicar();
   });
 
-  botonMas?.addEventListener("click", () => {
-    estado.visibles += POR_PAGINA;
-    aplicar();
-  });
 
   document
     .getElementById("reiniciar-filtros")
@@ -496,7 +661,7 @@ const visiblesInicio = Math.min(restantes, POR_PAGINA);
       estado.texto = "";
       estado.juego = "Todos";
       estado.tema = "Todos";
-      estado.visibles = POR_PAGINA;
+      estado.pagina = 1;
       if (buscador) buscador.value = "";
       marcarChips();
       aplicar();
@@ -505,10 +670,13 @@ const visiblesInicio = Math.min(restantes, POR_PAGINA);
   for (const hub of document.querySelectorAll("[data-hub]")) {
     hub.addEventListener("click", () => {
       estado.juego = hub.dataset.hub;
-      estado.visibles = POR_PAGINA;
+      estado.pagina = 1;
       marcarChips();
       aplicar();
       titulo.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   }
+
+  // Si se entra con ?pagina=N (por ejemplo al volver atrás), se abre en esa.
+  if (estado.pagina > 1) aplicar();
 </script>

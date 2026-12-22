@@ -3,7 +3,7 @@ import { glob } from "astro/loaders";
 
 const blog = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/blog" }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     description: z.string(),
     pubDate: z.coerce.date(),
@@ -42,6 +42,10 @@ const blog = defineCollection({
     faqs: z
       .array(z.object({ question: z.string(), answer: z.string() }))
       .default([]),
+    // Imagen de portada para las tarjetas del blog, relativa al .md
+    // (p. ej. "../../images/blog/portadas/mi-guia.webp"). Sin ella se genera
+    // una portada tipográfica con el juego, el título y el icono del tema.
+    cover: image().optional(),
     draft: z.boolean().default(false),
   }),
 });

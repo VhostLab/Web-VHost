@@ -13,7 +13,7 @@
 - [Hosting de GTA 5 / FiveM](https://vhost.tech/tienda/gta5/): servidores optimizados para FiveM y RageMP, desde 19,99 €/mes.
 - [Hosting de Hytale](https://vhost.tech/tienda/hytale/): reserva de servidores sobre Ryzen 5 9600X, desde 0,75 €/mes.
 - [Hosting de TeamSpeak 3](https://vhost.tech/tienda/teamspeak3/): servidor de voz con 32 slots, audio HD y panel web por 0,99 €/mes.
-- [Tienda completa](https://vhost.tech/tienda/tienda/): todos los juegos con planes propios, por gama y precio.
+- [Juegos](https://vhost.tech/juegos/): catálogo de juegos, los que tienen planes propios y los que se montan bajo pedido.
 - [Juegos compatibles](https://vhost.tech/juegos/): catálogo completo de juegos alojables (todo lo compatible con el panel Pterodactyl).
 
 ## Herramientas gratuitas
@@ -39,6 +39,8 @@ Funcionan enteras en el navegador: los archivos no se suben a ningún servidor.
 - [Cómo instalar plugins desde el panel](https://vhost.tech/blog/instalar-plugins-panel/): buscador con Modrinth, CurseForge, Spigot y Hangar.
 - [Cómo instalar un modpack con un clic](https://vhost.tech/blog/instalar-modpack-panel/): qué prepara el panel, qué tiene que instalar cada jugador y cuánta RAM hace falta.
 - [Cómo poner un mapa descargado en tu servidor](https://vhost.tech/blog/instalar-mapa-mundo-panel/): la pestaña Worlds y el papel de level-name.
+- [Cómo instalar datapacks en tu servidor](https://vhost.tech/blog/instalar-datapacks-servidor/): buscador de Modrinth en la pestaña Datapacks, subir un .zip y por qué los de generación solo afectan a chunks nuevos.
+- [Puertos extra para Simple Voice Chat, Geyser y mapas web](https://vhost.tech/blog/puertos-adicionales-voice-chat-geyser/): la pestaña Network y dónde poner el puerto adicional en cada plugin.
 
 ### Administrar el servidor
 
@@ -50,6 +52,18 @@ Funcionan enteras en el navegador: los archivos no se suben a ningún servidor.
 - [Cómo conectarte por SFTP con FileZilla o WinSCP](https://vhost.tech/blog/conectar-sftp-filezilla-winscp/): dónde están los datos, qué puerto usar y por qué fallan la mayoría de intentos.
 - [Dale un nombre a tu servidor: subdominio o dominio propio](https://vhost.tech/blog/subdominio-dominio-propio-servidor/): subdominio .vhost.tech gratis y los registros A y SRV para tu dominio.
 - [Cómo subir los TPS y quitar el lag](https://vhost.tech/blog/subir-tps-quitar-lag-servidor-minecraft/): medir con spark y los ajustes que más rendimiento recuperan.
+- [Comandos de consola en Minecraft](https://vhost.tech/blog/comandos-consola-servidor-minecraft/): dar OP, modo de juego, moderación y guardado desde la pestaña Console, sin barra.
+- [Whitelist: cómo hacer privado tu servidor](https://vhost.tech/blog/whitelist-servidor-minecraft/): comandos whitelist, la pestaña Players y enforce-whitelist.
+- [Base de datos MySQL para tu servidor](https://vhost.tech/blog/base-datos-mysql-servidor-minecraft/): crear la base en la pestaña Databases, datos de conexión y JDBC, y conectar LuckPerms o CoreProtect.
+- [Dar acceso al panel a un amigo con subusuarios](https://vhost.tech/blog/subusuarios-dar-acceso-panel/): permisos por grupos, presets y fecha de caducidad del acceso.
+- [MOTD con colores](https://vhost.tech/blog/motd-servidor-minecraft-colores/): editor de la pestaña MOTD, tabla de códigos & y por qué el estilo va después del color.
+- [Icono del servidor](https://vhost.tech/blog/icono-servidor-minecraft/): cualquier imagen convertida a server-icon.png de 64×64 desde la pestaña Icon.
+- [Conectar tu tienda Tebex](https://vhost.tech/blog/tebex-tienda-servidor-minecraft/): clave secreta, plugin oficial y normas de uso comercial de Minecraft.
+
+### Problemas y errores
+
+- [Qué versión de Java necesita tu servidor](https://vhost.tech/blog/version-java-servidor-minecraft/): tabla de Java por versión de Minecraft (26.x pide Java 25) y el error Unsupported class file major version.
+- [Mi servidor de Minecraft no arranca](https://vhost.tech/blog/servidor-minecraft-no-arranca/): EULA, Java, falta de RAM, mods incompatibles, mundo dañado y cuándo reinstalar.
 
 ## Soporte y empresa
 

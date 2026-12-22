@@ -1,11 +1,12 @@
 ---
-title: "Cómo cambiar la versión o el software de tu servidor desde el panel"
-description: "La pestaña Versions instala Paper, Purpur, Fabric, Forge, NeoForge y diez opciones más en un clic. Cómo cambiar de software o de versión sin perder el mundo, y qué casilla no marcar nunca sin querer."
+title: "Cambiar la versión de tu servidor de Minecraft"
+description: "Cambia la versión de Minecraft o el software de tu servidor (Paper, Purpur, Fabric, Forge…) desde la pestaña Versions del panel, sin perder el mundo."
 pubDate: 2026-08-28
 updatedDate: 2026-08-28
 author: "Equipo de Vhost"
 game: "Minecraft"
 category: "Panel"
+cover: "../../images/blog/portadas/cambiar-version-software-servidor.webp"
 level: "Intermedio"
 summary:
   - "La pestaña Versions instala catorce softwares distintos en un clic, desde Vanilla hasta los híbridos como Mohist."
@@ -118,3 +119,6 @@ mismo y es bastante más agresivo: vuelve a ejecutar el script de instalación
 original del servidor, y por el camino puede borrar o modificar archivos.
 
 Para cambiar de versión o de software, lo que quieres es **Versions**.
+
+Y si vas a pasar a un modpack grande, comprueba antes que tu plan de
+[hosting de Minecraft](/tienda/minecraft/) tiene RAM suficiente.

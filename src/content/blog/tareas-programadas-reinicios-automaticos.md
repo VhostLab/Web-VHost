@@ -1,11 +1,12 @@
 ---
-title: "Tareas programadas: reinicios automáticos y backups sin estar delante"
+title: "Reinicios automáticos y backups programados"
 description: "Programa reinicios, copias de seguridad y comandos automáticos en el panel de Vhost: modo fácil sin cron, avisos previos a los jugadores y encadenado de tareas."
 pubDate: 2026-08-26
 updatedDate: 2026-08-26
 author: "Equipo de Vhost"
 game: "Minecraft"
 category: "Panel"
+cover: "../../images/blog/portadas/tareas-programadas-reinicios-automaticos.webp"
 level: "Intermedio"
 summary:
   - "Las tareas se crean en la pestaña Schedules, y el modo fácil las configura con desplegables, sin saber cron."
@@ -125,3 +126,6 @@ se pierde si el servidor se cae entre guardados automáticos.
 Los reinicios automáticos y [las copias de seguridad](/blog/copias-seguridad-backups-panel/)
 son las dos automatizaciones que de verdad cambian el día a día de un servidor.
 Con las dos puestas, puedes desaparecer una semana y el servidor sigue en pie.
+
+¿Todavía sin servidor? Mira los planes de
+[hosting de Minecraft](/tienda/minecraft/).

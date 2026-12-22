@@ -1,11 +1,12 @@
 ---
-title: "Cómo instalar mods en tu servidor desde el panel, sin descargar nada"
-description: "La pestaña Mods del panel de Vhost busca en Modrinth y CurseForge e instala el mod en tu servidor con dos clics. Cómo usarla y el detalle del desplegable de versión que hay que mirar siempre."
+title: "Cómo instalar mods en un servidor de Minecraft"
+description: "Instala mods en tu servidor de Minecraft desde la pestaña Mods del panel: busca en Modrinth y CurseForge, elige la versión correcta y sin descargar nada."
 pubDate: 2026-08-28
 updatedDate: 2026-08-28
 author: "Equipo de Vhost"
 game: "Minecraft"
 category: "Mods y plugins"
+cover: "../../images/blog/portadas/instalar-mods-panel-automatico.webp"
 level: "Principiante"
 summary:
   - "La pestaña Mods busca en Modrinth y CurseForge y deja el .jar en tu carpeta mods sin que descargues nada."
@@ -143,3 +144,6 @@ Crea una copia desde la pestaña **Backups** antes de instalar nada. Un mod
 puede cambiar la generación del mundo o los datos guardados, y volver atrás sin
 copia no siempre es posible. Está explicado en
 [copias de seguridad en el panel](/blog/copias-seguridad-backups-panel/).
+
+Cuantos más mods, más RAM: compara los planes de
+[hosting de Minecraft](/tienda/minecraft/) si vas a montar algo grande.

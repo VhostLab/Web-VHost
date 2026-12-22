@@ -1,11 +1,12 @@
 ---
-title: "Paper, Spigot, Forge o Fabric: qué software elegir para tu servidor"
+title: "Paper, Spigot, Forge o Fabric: cuál elegir"
 description: "Diferencias entre Vanilla, Spigot, Paper, Purpur, Forge, NeoForge, Fabric y los híbridos: cuál usar según quieras plugins, mods o las dos cosas a la vez."
 pubDate: 2026-08-26
 updatedDate: 2026-08-26
 author: "Equipo de Vhost"
 game: "Minecraft"
 category: "Mods y plugins"
+cover: "../../images/blog/portadas/paper-spigot-forge-fabric-cual-elegir.webp"
 level: "Principiante"
 summary:
   - "Todo se reduce a una pregunta: ¿quieres plugins o quieres mods?"
@@ -18,7 +19,7 @@ faqs:
   - question: "¿Es mejor Paper o Spigot?"
     answer: "Paper para prácticamente todos los casos. Es un fork de Spigot con parches de rendimiento, más opciones de configuración y compatibilidad con los mismos plugins. Spigot solo tiene sentido con algún plugin antiguo que dé problemas en Paper."
   - question: "¿Puedo tener mods y plugins en el mismo servidor?"
-    answer: "Sí, con un servidor híbrido como Mohist, Arclight o Ketting, que montan la API de Bukkit encima de un cargador de mods. Funciona, pero es una capa de compatibilidad: algunos plugins que tocan las tripas del servidor fallan, van por detrás en versiones y ni los autores de plugins ni los de mods dan soporte a servidores híbridos. Si solo necesitas una de las dos cosas, no lo uses."
+    answer: "Sí, con un servidor híbrido como Mohist, Arclight o Ketting, que monta la API de Bukkit sobre un cargador de mods. Funciona, pero algunos plugins fallan, va por detrás en versiones y nadie da soporte a híbridos. Si solo necesitas una de las dos cosas, no lo uses."
   - question: "¿Mis amigos tienen que instalar algo para entrar?"
     answer: "Con Vanilla, Spigot, Paper o Purpur no: se conectan con el Minecraft de siempre. Con Forge, NeoForge o Fabric sí: necesitan el mismo cargador de mods y exactamente los mismos mods que el servidor."
   - question: "¿Qué software va mejor de rendimiento?"

@@ -1,11 +1,12 @@
 ---
-title: "El gestor de archivos del panel: subir plugins, mods y editar configuraciones"
+title: "Gestor de archivos del panel: plugins y configs"
 description: "Cómo usar el gestor de archivos del panel de Vhost: subir plugins y mods, editar server.properties desde el navegador, comprimir, mover y cambiar permisos."
 pubDate: 2026-08-26
 updatedDate: 2026-08-26
 author: "Equipo de Vhost"
 game: "Minecraft"
 category: "Panel"
+cover: "../../images/blog/portadas/gestor-archivos-panel-plugins-mods.webp"
 level: "Principiante"
 summary:
   - "Todo cuelga de /home/container: lo que ves al abrir la pestaña Files es la raíz de tu servidor."
@@ -137,3 +138,6 @@ al SFTP:
 El borrado del gestor es inmediato y **no hay papelera**. Si vas a reorganizar
 carpetas o a limpiar plugins viejos, crea antes una copia desde la pestaña
 **Backups**: son dos clics y te ahorra el disgusto.
+
+¿Todavía sin servidor? Mira los planes de
+[hosting de Minecraft](/tienda/minecraft/).
